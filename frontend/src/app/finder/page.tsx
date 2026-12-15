@@ -21,21 +21,57 @@ interface RankedItem {
   independent_sources: number;
 }
 
-const DEFAULT_PRIORITIES: Record<string, PriorityLevel> = {
-  sound_quality: "high",
-  anc: "medium",
-  comfort: "medium",
-  battery_longevity: "high",
-  mic_quality: "medium",
-  build_durability: "high",
-  after_sales_service: "medium",
+const PRESET_PRIORITIES: Record<PresetKey, Record<string, PriorityLevel>> = {
+  balanced: {
+    sound_quality: "medium",
+    anc: "medium",
+    comfort: "medium",
+    battery_longevity: "medium",
+    mic_quality: "medium",
+    build_durability: "medium",
+    after_sales_service: "medium",
+  },
+  music_lover: {
+    sound_quality: "essential",
+    anc: "high",
+    comfort: "medium",
+    battery_longevity: "medium",
+    mic_quality: "low",
+    build_durability: "medium",
+    after_sales_service: "low",
+  },
+  office_calls: {
+    sound_quality: "medium",
+    anc: "high",
+    comfort: "essential",
+    battery_longevity: "high",
+    mic_quality: "essential",
+    build_durability: "medium",
+    after_sales_service: "medium",
+  },
+  traveller: {
+    sound_quality: "medium",
+    anc: "essential",
+    comfort: "high",
+    battery_longevity: "essential",
+    mic_quality: "medium",
+    build_durability: "high",
+    after_sales_service: "medium",
+  },
 };
 
 export default function FinderPage() {
   const [preset, setPreset] = useState<PresetKey>("balanced");
-  const [priorities, setPriorities] = useState<Record<string, PriorityLevel>>(DEFAULT_PRIORITIES);
+  const [priorities, setPriorities] = useState<Record<string, PriorityLevel>>(
+    PRESET_PRIORITIES.balanced
+  );
   const [maxPrice, setMaxPrice] = useState<string>("");
   const [results, setResults] = useState<RankedItem[]>([]);
+
+  function selectPreset(nextPreset: PresetKey) {
+    setPreset(nextPreset);
+    setPriorities({ ...PRESET_PRIORITIES[nextPreset] });
+  }
 
   useEffect(() => {
     fetchRecommendations({
@@ -61,7 +97,7 @@ export default function FinderPage() {
           {(["balanced", "music_lover", "office_calls", "traveller"] as PresetKey[]).map((p) => (
             <button
               key={p}
-              onClick={() => setPreset(p)}
+              onClick={() => selectPreset(p)}
               className={`rounded-xl px-3.5 py-1.5 text-sm font-medium capitalize ${
                 preset === p
                   ? "bg-slate-900 text-white"

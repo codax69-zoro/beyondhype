@@ -28,7 +28,7 @@ CREATE TABLE IF NOT EXISTS products (
 CREATE TABLE IF NOT EXISTS sources (
     id TEXT PRIMARY KEY,
     product_id TEXT NOT NULL REFERENCES products(id) ON DELETE CASCADE,
-    platform TEXT NOT NULL CHECK (platform IN ('youtube', 'reddit', 'first_party')),
+    platform TEXT NOT NULL CHECK (platform IN ('youtube', 'youtube_comment', 'reddit', 'first_party')),
     external_id TEXT NOT NULL,
     author_hash TEXT NOT NULL,
     url TEXT NOT NULL,

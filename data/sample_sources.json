@@ -119,6 +119,7 @@
     "url": "https://reddit.com/r/GadgetsIndia/comments/demo10",
     "raw_text": "Using for 12 months: sound quality is great, ANC good, ear cushions peeling and build durability disappointing."
   },
+
   {
     "id": "yt-op-1",
     "product_id": "oneplus-buds-3",
@@ -211,6 +212,7 @@
     "url": "https://reddit.com/r/GadgetsIndia/comments/op8",
     "raw_text": "3 months in: audio clarity and call quality are paisa vasool at Rs 4500 bank discount."
   },
+
   {
     "id": "yt-cmf-1",
     "product_id": "cmf-buds-pro-2",
@@ -302,5 +304,457 @@
     "author_hash": "owner_cmf_8",
     "url": "https://reddit.com/r/GadgetsIndia/comments/cmf8",
     "raw_text": "3 months update: sound and ANC are good for price, though mic drops in wind."
+  },
+
+  {
+    "id": "yt-nea-1",
+    "product_id": "nothing-ear-a",
+    "platform": "youtube",
+    "external_id": "yt_nea_1",
+    "author_hash": "creator_nea_1",
+    "url": "https://youtube.com/watch?v=nea1",
+    "raw_text": "Launch review: 45dB active noise cancellation and clear voice technology with ChatGPT integration look great.",
+    "description": "Sponsored by Nothing #ad"
+  },
+  {
+    "id": "yt-nea-2",
+    "product_id": "nothing-ear-a",
+    "platform": "youtube",
+    "external_id": "yt_nea_2",
+    "author_hash": "creator_nea_2",
+    "url": "https://youtube.com/watch?v=nea2",
+    "raw_text": "Day 1 review: 45dB active noise cancellation and clear voice technology deliver punchy sound.",
+    "description": "Buy via amzn.to/nea2"
+  },
+  {
+    "id": "rd-nea-1",
+    "product_id": "nothing-ear-a",
+    "platform": "reddit",
+    "external_id": "rd_nea_1",
+    "author_hash": "owner_nea_1",
+    "url": "https://reddit.com/r/IndiaTech/comments/nea1",
+    "raw_text": "Using for 7 months: sound quality is crisp and comfort is lightweight, but battery drains fast with LDAC on."
+  },
+  {
+    "id": "rd-nea-2",
+    "product_id": "nothing-ear-a",
+    "platform": "reddit",
+    "external_id": "rd_nea_2",
+    "author_hash": "owner_nea_2",
+    "url": "https://reddit.com/r/GadgetsIndia/comments/nea2",
+    "raw_text": "6 months review: ANC blocks office noise well and sound tuning is clean."
+  },
+  {
+    "id": "rd-nea-3",
+    "product_id": "nothing-ear-a",
+    "platform": "reddit",
+    "external_id": "rd_nea_3",
+    "author_hash": "owner_nea_3",
+    "url": "https://reddit.com/r/IndiaTech/comments/nea3",
+    "raw_text": "8 months update: right bud battery degraded after 6 months and case lid feels loose."
+  },
+  {
+    "id": "rd-nea-4",
+    "product_id": "nothing-ear-a",
+    "platform": "reddit",
+    "external_id": "rd_nea_4",
+    "author_hash": "owner_nea_4",
+    "url": "https://reddit.com/r/IndiaTech/comments/nea4",
+    "raw_text": "3 months in: sound is great and mic quality outdoors is decent in quiet streets."
+  },
+  {
+    "id": "rd-nea-5",
+    "product_id": "nothing-ear-a",
+    "platform": "reddit",
+    "external_id": "rd_nea_5",
+    "author_hash": "owner_nea_5",
+    "url": "https://reddit.com/r/GadgetsIndia/comments/nea5",
+    "raw_text": "9 months usage: audio quality stays reliable and comfort is great for 2 hour calls."
+  },
+  {
+    "id": "rd-nea-6",
+    "product_id": "nothing-ear-a",
+    "platform": "reddit",
+    "external_id": "rd_nea_6",
+    "author_hash": "owner_nea_6",
+    "url": "https://reddit.com/r/IndiaTech/comments/nea6",
+    "raw_text": "7 months review: sound clarity is awesome, ANC is good, but battery backup is poor compared to launch claims."
+  },
+  {
+    "id": "rd-nea-7",
+    "product_id": "nothing-ear-a",
+    "platform": "reddit",
+    "external_id": "rd_nea_7",
+    "author_hash": "owner_nea_7",
+    "url": "https://reddit.com/r/IndiaTech/comments/nea7",
+    "raw_text": "5 months in: great sound and comfortable fit, transparent case scratches quickly."
+  },
+  {
+    "id": "rd-nea-8",
+    "product_id": "nothing-ear-a",
+    "platform": "reddit",
+    "external_id": "rd_nea_8",
+    "author_hash": "owner_nea_8",
+    "url": "https://reddit.com/r/GadgetsIndia/comments/nea8",
+    "raw_text": "10 months review: sound is very good and ANC reliable, battery draining fast on left bud."
+  },
+
+  {
+    "id": "yt-rba-1",
+    "product_id": "realme-buds-air-6-pro",
+    "platform": "youtube",
+    "external_id": "yt_rba_1",
+    "author_hash": "creator_rba_1",
+    "url": "https://youtube.com/watch?v=rba1",
+    "raw_text": "Launch review: 50dB smart active noise cancellation and hi-fi quality dual drivers with LDAC sound impressive.",
+    "description": "Sponsored by Realme #ad"
+  },
+  {
+    "id": "rd-rba-1",
+    "product_id": "realme-buds-air-6-pro",
+    "platform": "reddit",
+    "external_id": "rd_rba_1",
+    "author_hash": "owner_rba_1",
+    "url": "https://reddit.com/r/IndiaTech/comments/rba1",
+    "raw_text": "Using for 6 months: sound clarity with LDAC is badiya and ANC is strong for metro."
+  },
+  {
+    "id": "rd-rba-2",
+    "product_id": "realme-buds-air-6-pro",
+    "platform": "reddit",
+    "external_id": "rd_rba_2",
+    "author_hash": "owner_rba_2",
+    "url": "https://reddit.com/r/GadgetsIndia/comments/rba2",
+    "raw_text": "7 months review: audio tuning is great, battery holds 5.5 hours, mic in heavy traffic is average."
+  },
+  {
+    "id": "rd-rba-3",
+    "product_id": "realme-buds-air-6-pro",
+    "platform": "reddit",
+    "external_id": "rd_rba_3",
+    "author_hash": "owner_rba_3",
+    "url": "https://reddit.com/r/IndiaTech/comments/rba3",
+    "raw_text": "4 months in: comfort is good and sound is paisa vasool at Rs 4500."
+  },
+  {
+    "id": "rd-rba-4",
+    "product_id": "realme-buds-air-6-pro",
+    "platform": "reddit",
+    "external_id": "rd_rba_4",
+    "author_hash": "owner_rba_4",
+    "url": "https://reddit.com/r/IndiaTech/comments/rba4",
+    "raw_text": "8 months update: sound and ANC remain reliable, glossy case scratches easily."
+  },
+  {
+    "id": "rd-rba-5",
+    "product_id": "realme-buds-air-6-pro",
+    "platform": "reddit",
+    "external_id": "rd_rba_5",
+    "author_hash": "owner_rba_5",
+    "url": "https://reddit.com/r/GadgetsIndia/comments/rba5",
+    "raw_text": "6 months usage: great sound quality, decent mic calls, service center support in Delhi was helpful."
+  },
+  {
+    "id": "rd-rba-6",
+    "product_id": "realme-buds-air-6-pro",
+    "platform": "reddit",
+    "external_id": "rd_rba_6",
+    "author_hash": "owner_rba_6",
+    "url": "https://reddit.com/r/IndiaTech/comments/rba6",
+    "raw_text": "9 months review: sound clarity is excellent, battery backup slightly degraded after 8 months."
+  },
+  {
+    "id": "rd-rba-7",
+    "product_id": "realme-buds-air-6-pro",
+    "platform": "reddit",
+    "external_id": "rd_rba_7",
+    "author_hash": "owner_rba_7",
+    "url": "https://reddit.com/r/IndiaTech/comments/rba7",
+    "raw_text": "5 months in: strong ANC and crisp vocals, ear tips fit securely."
+  },
+  {
+    "id": "rd-rba-8",
+    "product_id": "realme-buds-air-6-pro",
+    "platform": "reddit",
+    "external_id": "rd_rba_8",
+    "author_hash": "owner_rba_8",
+    "url": "https://reddit.com/r/GadgetsIndia/comments/rba8",
+    "raw_text": "10 months review: sound is solid and ANC works reliably on flights."
+  },
+
+  {
+    "id": "yt-q20i-1",
+    "product_id": "soundcore-q20i",
+    "platform": "youtube",
+    "external_id": "yt_q20i_1",
+    "author_hash": "creator_q20i_1",
+    "url": "https://youtube.com/watch?v=q20i1",
+    "raw_text": "Launch review: Hybrid active noise cancellation and 40 hours ANC playtime give great value.",
+    "description": "Buy via amzn.to/q20i"
+  },
+  {
+    "id": "rd-q20i-1",
+    "product_id": "soundcore-q20i",
+    "platform": "reddit",
+    "external_id": "rd_q20i_1",
+    "author_hash": "owner_q20i_1",
+    "url": "https://reddit.com/r/IndiaTech/comments/q20i1",
+    "raw_text": "Using for 9 months: battery backup is amazing and sound is good for Rs 4499, though ear cushions warm up in Indian summers."
+  },
+  {
+    "id": "rd-q20i-2",
+    "product_id": "soundcore-q20i",
+    "platform": "reddit",
+    "external_id": "rd_q20i_2",
+    "author_hash": "owner_q20i_2",
+    "url": "https://reddit.com/r/headphones/comments/q20i2",
+    "raw_text": "8 months review: ANC is solid for study, battery lasts 38+ hours, mic outdoors in wind is poor."
+  },
+  {
+    "id": "rd-q20i-3",
+    "product_id": "soundcore-q20i",
+    "platform": "reddit",
+    "external_id": "rd_q20i_3",
+    "author_hash": "owner_q20i_3",
+    "url": "https://reddit.com/r/GadgetsIndia/comments/q20i3",
+    "raw_text": "11 months update: sound and battery remain reliable, earpad leather started peeling after 9 months."
+  },
+  {
+    "id": "rd-q20i-4",
+    "product_id": "soundcore-q20i",
+    "platform": "reddit",
+    "external_id": "rd_q20i_4",
+    "author_hash": "owner_q20i_4",
+    "url": "https://reddit.com/r/IndiaTech/comments/q20i4",
+    "raw_text": "6 months usage: comfortable clamping, sound EQ works great, hinge plastic feels sturdy enough."
+  },
+  {
+    "id": "rd-q20i-5",
+    "product_id": "soundcore-q20i",
+    "platform": "reddit",
+    "external_id": "rd_q20i_5",
+    "author_hash": "owner_q20i_5",
+    "url": "https://reddit.com/r/IndiaTech/comments/q20i5",
+    "raw_text": "12 months in: battery longevity is unbeatable and sound is paisa vasool."
+  },
+  {
+    "id": "rd-q20i-6",
+    "product_id": "soundcore-q20i",
+    "platform": "reddit",
+    "external_id": "rd_q20i_6",
+    "author_hash": "owner_q20i_6",
+    "url": "https://reddit.com/r/GadgetsIndia/comments/q20i6",
+    "raw_text": "7 months review: solid sound and reliable battery, service center spare earpads hard to find locally."
+  },
+  {
+    "id": "rd-q20i-7",
+    "product_id": "soundcore-q20i",
+    "platform": "reddit",
+    "external_id": "rd_q20i_7",
+    "author_hash": "owner_q20i_7",
+    "url": "https://reddit.com/r/IndiaTech/comments/q20i7",
+    "raw_text": "4 months in: sound is good, ANC decent, slightly heavy for 4 hour wear."
+  },
+  {
+    "id": "rd-q20i-8",
+    "product_id": "soundcore-q20i",
+    "platform": "reddit",
+    "external_id": "rd_q20i_8",
+    "author_hash": "owner_q20i_8",
+    "url": "https://reddit.com/r/headphones/comments/q20i8",
+    "raw_text": "10 months update: sound and battery still strong, mic only good indoors."
+  },
+
+  {
+    "id": "yt-jbl-1",
+    "product_id": "jbl-tune-770nc",
+    "platform": "youtube",
+    "external_id": "yt_jbl_1",
+    "author_hash": "creator_jbl_1",
+    "url": "https://youtube.com/watch?v=jbl1",
+    "raw_text": "Launch review: Adaptive noise cancelling and up to 70 hours battery life with JBL pure bass sound.",
+    "description": "Buy here amzn.to/jbl770"
+  },
+  {
+    "id": "rd-jbl-1",
+    "product_id": "jbl-tune-770nc",
+    "platform": "reddit",
+    "external_id": "rd_jbl_1",
+    "author_hash": "owner_jbl_1",
+    "url": "https://reddit.com/r/IndiaTech/comments/jbl1",
+    "raw_text": "Using for 8 months: battery lasts over 50 hours easily and sound bass is punchy, though clamp force feels tight on larger heads."
+  },
+  {
+    "id": "rd-jbl-2",
+    "product_id": "jbl-tune-770nc",
+    "platform": "reddit",
+    "external_id": "rd_jbl_2",
+    "author_hash": "owner_jbl_2",
+    "url": "https://reddit.com/r/GadgetsIndia/comments/jbl2",
+    "raw_text": "7 months review: ANC is mild, battery is awesome, earpads feel small and uncomfortable after 2 hours."
+  },
+  {
+    "id": "rd-jbl-3",
+    "product_id": "jbl-tune-770nc",
+    "platform": "reddit",
+    "external_id": "rd_jbl_3",
+    "author_hash": "owner_jbl_3",
+    "url": "https://reddit.com/r/headphones/comments/jbl3",
+    "raw_text": "6 months usage: battery backup is reliable and sound is good for pop/EDM."
+  },
+
+  {
+    "id": "yt-oppo-1",
+    "product_id": "oppo-enco-air-3-pro",
+    "platform": "youtube",
+    "external_id": "yt_oppo_1",
+    "author_hash": "creator_oppo_1",
+    "url": "https://youtube.com/watch?v=oppo1",
+    "raw_text": "Bought with my own money: Bamboo fiber diaphragm and LDAC support deliver crisp vocals and balanced sound.",
+    "description": "Self purchased review"
+  },
+  {
+    "id": "rd-oppo-1",
+    "product_id": "oppo-enco-air-3-pro",
+    "platform": "reddit",
+    "external_id": "rd_oppo_1",
+    "author_hash": "owner_oppo_1",
+    "url": "https://reddit.com/r/IndiaTech/comments/oppo1",
+    "raw_text": "Using for 10 months: sound clarity is still amazing and comfort is great, battery gives around 4.5 hours now."
+  },
+  {
+    "id": "rd-oppo-2",
+    "product_id": "oppo-enco-air-3-pro",
+    "platform": "reddit",
+    "external_id": "rd_oppo_2",
+    "author_hash": "owner_oppo_2",
+    "url": "https://reddit.com/r/GadgetsIndia/comments/oppo2",
+    "raw_text": "8 months update: audio tuning is paisa vasool, ANC is decent, mic in traffic is average."
+  },
+
+  {
+    "id": "yt-sam-1",
+    "product_id": "samsung-galaxy-buds-fe",
+    "platform": "youtube",
+    "external_id": "yt_sam_1",
+    "author_hash": "creator_sam_1",
+    "url": "https://youtube.com/watch?v=sam1",
+    "raw_text": "Launch review: Wingtip ergonomic fit and powerful active noise cancellation make Buds FE great for Samsung phones.",
+    "description": "Affiliate link amzn.to/samfe"
+  },
+  {
+    "id": "rd-sam-1",
+    "product_id": "samsung-galaxy-buds-fe",
+    "platform": "reddit",
+    "external_id": "rd_sam_1",
+    "author_hash": "owner_sam_1",
+    "url": "https://reddit.com/r/IndiaTech/comments/sam1",
+    "raw_text": "Using for 9 months: comfort with wingtips is rock solid, ANC is great, mic calls are clear indoors."
+  },
+  {
+    "id": "rd-sam-2",
+    "product_id": "samsung-galaxy-buds-fe",
+    "platform": "reddit",
+    "external_id": "rd_sam_2",
+    "author_hash": "owner_sam_2",
+    "url": "https://reddit.com/r/GadgetsIndia/comments/sam2",
+    "raw_text": "7 months review: sound is balanced and Samsung service center warranty replacement was smooth."
+  },
+
+  {
+    "id": "yt-sen-1",
+    "product_id": "sennheiser-accentum",
+    "platform": "youtube",
+    "external_id": "yt_sen_1",
+    "author_hash": "creator_sen_1",
+    "url": "https://youtube.com/watch?v=sen1",
+    "raw_text": "Launch review: 50 hour battery life and Sennheiser signature sound deliver audiophile clarity.",
+    "description": "Self purchased review"
+  },
+  {
+    "id": "rd-sen-1",
+    "product_id": "sennheiser-accentum",
+    "platform": "reddit",
+    "external_id": "rd_sen_1",
+    "author_hash": "owner_sen_1",
+    "url": "https://reddit.com/r/headphones/comments/sen1",
+    "raw_text": "Using for 9 months: sound quality and 50 hour battery are awesome, clamping force feels tight initially."
+  },
+  {
+    "id": "rd-sen-2",
+    "product_id": "sennheiser-accentum",
+    "platform": "reddit",
+    "external_id": "rd_sen_2",
+    "author_hash": "owner_sen_2",
+    "url": "https://reddit.com/r/IndiaTech/comments/sen2",
+    "raw_text": "6 months review: sound is clean and build durability is solid, ANC is good for office."
+  },
+
+  {
+    "id": "yt-boat-1",
+    "product_id": "boat-nirvana-ion-anc",
+    "platform": "youtube",
+    "external_id": "yt_boat_1",
+    "author_hash": "creator_boat_1",
+    "url": "https://youtube.com/watch?v=boat1",
+    "raw_text": "Launch review: 120 hours playback and crystal bionic sound with ENx technology at Rs 2499.",
+    "description": "Sponsored by boAt #ad"
+  },
+  {
+    "id": "yt-boat-2",
+    "product_id": "boat-nirvana-ion-anc",
+    "platform": "youtube",
+    "external_id": "yt_boat_2",
+    "author_hash": "creator_boat_2",
+    "url": "https://youtube.com/watch?v=boat2",
+    "raw_text": "Day 1 review: 120 hours playback and 32dB active noise cancellation look solid for budget.",
+    "description": "Buy via amzn.to/boation"
+  },
+  {
+    "id": "rd-boat-1",
+    "product_id": "boat-nirvana-ion-anc",
+    "platform": "reddit",
+    "external_id": "rd_boat_1",
+    "author_hash": "owner_boat_1",
+    "url": "https://reddit.com/r/IndiaTech/comments/boat1",
+    "raw_text": "After 5 months, left bud stopped working and charging pins corroded. Mic in traffic is bekaar."
+  },
+  {
+    "id": "rd-boat-2",
+    "product_id": "boat-nirvana-ion-anc",
+    "platform": "reddit",
+    "external_id": "rd_boat_2",
+    "author_hash": "owner_boat_2",
+    "url": "https://reddit.com/r/GadgetsIndia/comments/boat2",
+    "raw_text": "Using for 6 months: battery backup is good, but ANC barely cancels noise and sound is overly bass heavy."
+  },
+  {
+    "id": "rd-boat-3",
+    "product_id": "boat-nirvana-ion-anc",
+    "platform": "reddit",
+    "external_id": "rd_boat_3",
+    "author_hash": "owner_boat_3",
+    "url": "https://reddit.com/r/IndiaTech/comments/boat3",
+    "raw_text": "7 months update: build plastic cracked and service center replacement took 4 weeks."
+  },
+
+  {
+    "id": "yt-c700-1",
+    "product_id": "sony-wf-c700n",
+    "platform": "youtube",
+    "external_id": "yt_c700_1",
+    "author_hash": "creator_c700_1",
+    "url": "https://youtube.com/watch?v=c7001",
+    "raw_text": "Launch review: Lightweight all-day comfort and digital noise cancelling with wind noise reduction structure.",
+    "description": "Affiliate link amzn.to/c700n"
+  },
+  {
+    "id": "rd-c700-1",
+    "product_id": "sony-wf-c700n",
+    "platform": "reddit",
+    "external_id": "rd_c700_1",
+    "author_hash": "owner_c700_1",
+    "url": "https://reddit.com/r/IndiaTech/comments/c7001",
+    "raw_text": "Using for 8 months: comfort is very good for small ears and sound is warm, though ANC is mild and case has no wireless charging."
   }
 ]

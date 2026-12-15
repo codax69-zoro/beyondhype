@@ -122,12 +122,20 @@ export default function ProductSignalReportPage() {
             </p>
           </div>
 
-          <div className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-right">
-            <p className="text-xs font-medium text-slate-500">Personal Fit ({preset.replace("_", " ")})</p>
-            <p className="text-2xl font-bold tabular-nums text-slate-900">
-              {suitability.suitability_score !== null ? `${suitability.suitability_score}/100` : "Insufficient Data"}
-            </p>
-            <p className="text-xs font-semibold text-slate-700">{suitability.verdict}</p>
+          <div className="flex flex-col items-end gap-2">
+            <div className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-right">
+              <p className="text-xs font-medium text-slate-500">Personal Fit ({preset.replace("_", " ")})</p>
+              <p className="text-2xl font-bold tabular-nums text-slate-900">
+                {suitability.suitability_score !== null ? `${suitability.suitability_score}/100` : "Insufficient Data"}
+              </p>
+              <p className="text-xs font-semibold text-slate-700">{suitability.verdict}</p>
+            </div>
+            <Link
+              href={`/compare?a=${metrics.product.id}`}
+              className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+            >
+              Compare with another product →
+            </Link>
           </div>
         </div>
 
@@ -315,6 +323,23 @@ export default function ProductSignalReportPage() {
                   style={{ width: `${info.status === "ok" && info.score ? info.score : 0}%` }}
                 />
               </div>
+              {info.evidence_ids.length > 0 && (
+                <div className="mt-2 flex flex-wrap gap-1.5">
+                  {info.evidence_ids.slice(0, 3).map((eid) => {
+                    const ev = metrics.evidence_lookup[eid];
+                    if (!ev) return null;
+                    return (
+                      <button
+                        key={eid}
+                        onClick={() => setSelectedEvidence(ev)}
+                        className="rounded border border-slate-200 bg-white px-2 py-0.5 text-[11px] font-medium text-slate-600 hover:border-slate-400 hover:text-slate-900"
+                      >
+                        Evidence: {eid}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
             </div>
           ))}
         </div>

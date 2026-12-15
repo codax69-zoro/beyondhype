@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { GitCompare } from "lucide-react";
 import {
   ASPECT_LABELS,
@@ -11,10 +12,14 @@ import {
   ProductReportResponse,
 } from "@/lib/api";
 
-export default function ComparePage() {
+function CompareContent() {
+  const searchParams = useSearchParams();
+  const initialA = searchParams.get("a") || "sony-wh-ch720n";
+  const initialB = searchParams.get("b") || (initialA === "oneplus-buds-3" ? "sony-wh-ch720n" : "oneplus-buds-3");
+
   const [products, setProducts] = useState<Product[]>([]);
-  const [productA, setProductA] = useState("sony-wh-ch720n");
-  const [productB, setProductB] = useState("oneplus-buds-3");
+  const [productA, setProductA] = useState(initialA);
+  const [productB, setProductB] = useState(initialB);
   const [preset, setPreset] = useState<PresetKey>("balanced");
   const [result, setResult] = useState<{
     product_a: ProductReportResponse;
@@ -134,5 +139,13 @@ export default function ComparePage() {
         </div>
       )}
     </div>
+  );
+}
+
+export default function ComparePage() {
+  return (
+    <Suspense fallback={<div className="py-12 text-center text-sm text-slate-500">Loading comparator...</div>}>
+      <CompareContent />
+    </Suspense>
   );
 }

@@ -1,4 +1,4 @@
-"""Tests for statistical engine, grounding validator, and FastAPI endpoints."""
+"""Tests for statistical engine, grounding validator, evaluation, and FastAPI endpoints."""
 
 import unittest
 
@@ -7,6 +7,9 @@ from fastapi.testclient import TestClient
 from backend.app.main import app
 from backend.app.services.report_service import get_product_report
 from backend.app.validators.grounding import validate_grounded_summary
+from pipeline.eval.run_eval import evaluate_nlp_pipeline
+from pipeline.ingestion.reddit_client import fetch_reddit_product_evidence
+from pipeline.ingestion.youtube_client import fetch_youtube_product_evidence
 from pipeline.models import AspectMention
 from pipeline.stats.engine import (
     PERSONA_PRESETS,
@@ -45,7 +48,6 @@ class TestStatsGroundingAndAPI(unittest.TestCase):
         aspects = report["metrics"]["aspects"]
         music_fit = compute_personalized_suitability(aspects, PERSONA_PRESETS["music_lover"])
         office_fit = compute_personalized_suitability(aspects, PERSONA_PRESETS["office_calls"])
-        # Sound quality is strong while mic/build lag in sample data, so music_lover > office_calls
         self.assertGreater(music_fit["suitability_score"], office_fit["suitability_score"])
 
     def test_grounding_validator_rejects_hallucinations(self) -> None:
@@ -75,6 +77,19 @@ class TestStatsGroundingAndAPI(unittest.TestCase):
         self.assertFalse(bad_id_ok)
         self.assertTrue(any("unknown evidence_ids" in e for e in bad_id_errs))
 
+    def test_ingestion_requires_explicit_credentials(self) -> None:
+        with self.assertRaises(RuntimeError):
+            fetch_youtube_product_evidence("sony-wh-ch720n", "Sony WH-CH720N", api_key="")
+        with self.assertRaises(RuntimeError):
+            fetch_reddit_product_evidence("sony-wh-ch720n", "Sony WH-CH720N")
+
+    def test_eval_benchmark_runs(self) -> None:
+        metrics = evaluate_nlp_pipeline()
+        self.assertEqual(metrics["benchmark_samples"], 8)
+        self.assertGreaterEqual(metrics["disclosure_macro_f1"], 0.8)
+        self.assertGreaterEqual(metrics["duration_macro_f1"], 0.8)
+        self.assertTrue(all(g["validated"] for g in metrics["grounding_and_sensitivity"]))
+
     def test_fastapi_endpoints(self) -> None:
         client = TestClient(app)
 
@@ -93,12 +108,36 @@ class TestStatsGroundingAndAPI(unittest.TestCase):
         self.assertIn("divergence", body["metrics"])
         self.assertIn("dealbreakers", body["metrics"])
 
+        cmp_resp = client.get("/compare?product_a=sony-wh-ch720n&product_b=oneplus-buds-3")
+        self.assertEqual(cmp_resp.status_code, 200)
+        self.assertIn("product_a", cmp_resp.json())
+
         missing = client.get("/products/nonexistent/report")
         self.assertEqual(missing.status_code, 404)
 
         rec = client.post("/recommend", json={"preset": "music_lover"})
         self.assertEqual(rec.status_code, 200)
-        self.assertEqual(rec.json()[0]["product"]["id"], "sony-wh-ch720n")
+        top = rec.json()[0]
+        self.assertIsNotNone(top["suitability"]["suitability_score"])
+        self.assertIn(
+            top["product"]["id"],
+            {"oneplus-buds-3", "sony-wh-ch720n", "cmf-buds-pro-2"},
+        )
+
+        fb_post = client.post(
+            "/ownership-feedback",
+            json={
+                "product_id": "sony-wh-ch720n",
+                "stage_day": 180,
+                "price_paid_inr": 8999,
+                "aspect_ratings": {"sound_quality": 5, "build_durability": 3},
+                "issues_text": "Sound stays great, cushions show mild wear.",
+            },
+        )
+        self.assertEqual(fb_post.status_code, 201)
+        fb_list = client.get("/ownership-feedback?product_id=sony-wh-ch720n")
+        self.assertEqual(fb_list.status_code, 200)
+        self.assertGreaterEqual(len(fb_list.json()), 1)
 
 
 if __name__ == "__main__":

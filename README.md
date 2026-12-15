@@ -14,20 +14,36 @@ BeyondHype is an evidence-based product intelligence platform that analyzes how 
 ```text
 beyondhype/
 ├── .github/                # PR templates, issue templates, CODEOWNERS, CI workflow
-├── backend/                # FastAPI service, PostgreSQL schema, grounding validator
-├── data/                   # Curated 12-product India audio catalog & pilot fixture
+├── backend/                # FastAPI service, SQLite/PostgreSQL persistence, grounding validator
+├── data/                   # Curated 12-product India audio catalog, pilot fixture, gold benchmark
 ├── docs/                   # SPEC.md, VALIDATION_WEEK1.md, EVALUATION.md
-├── pipeline/               # Hinglish normalization, NLP classifiers, statistical engine
-└── tests/                  # Deterministic unit, pipeline, API, and grounding tests
+├── frontend/               # 5-page Next.js + Tailwind CSS + Recharts consumer UI
+├── pipeline/               # Cleaning, NLP classifiers, permitted ingestion, stats engine, eval
+└── tests/                  # Unit, ingestion, evaluation, API, and grounding tests
 ```
 
 ## Quickstart
+
+### 1. Backend & Pipeline (FastAPI + SQLite/PostgreSQL)
 ```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 python -m unittest discover -s tests -v
+python -m pipeline.eval.run_eval
 uvicorn backend.app.main:app --reload
+```
+
+### 2. Frontend (Next.js)
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+Open `http://localhost:3000` (with FastAPI running on `http://127.0.0.1:8000`).
+
+### 3. Permitted Data Ingestion (Optional Live APIs)
+Copy `.env.example` to `.env`, add your authorized `YOUTUBE_API_KEY`, `REDDIT_CLIENT_ID`, and `REDDIT_CLIENT_SECRET`, then run:
+```powershell
+python -m pipeline.ingestion.ingest_cli --product sony-wh-ch720n --source all
 ```
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for branch naming, scientific integrity, and PR rules.

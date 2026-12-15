@@ -1,11 +1,14 @@
 """FastAPI application entry point for BeyondHype."""
 
 from fastapi import FastAPI, HTTPException, Query
+from fastapi.middleware.cors import CORSMiddleware
 
+from backend.app.db.database import get_product
 from backend.app.schemas import OwnershipFeedbackRequest, PriorityProfileRequest
 from backend.app.services.report_service import (
     compare_products,
     get_product_report,
+    list_ownership_feedback,
     load_curated_products,
     recommend_products,
     save_ownership_feedback,
@@ -15,6 +18,17 @@ app = FastAPI(
     title="BeyondHype API",
     description="Product Intelligence & Ownership Lifecycle Analytics",
     version="0.1.0",
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:3000",
+        "http://127.0.0.1:3000",
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 
@@ -27,10 +41,7 @@ def health_check() -> dict[str, str]:
 @app.get("/products")
 def list_products(category: str | None = None) -> list[dict]:
     """List curated products, optionally filtered by category."""
-    products = load_curated_products()
-    if category:
-        products = [p for p in products if p["category"] == category]
-    return products
+    return load_curated_products(category=category)
 
 
 @app.get("/products/{product_id}/report")
@@ -71,10 +82,15 @@ def recommend_by_priorities(
     )
 
 
+@app.get("/ownership-feedback")
+def read_ownership_feedback(product_id: str | None = None) -> list[dict]:
+    """List first-party ownership feedback submissions."""
+    return list_ownership_feedback(product_id=product_id)
+
+
 @app.post("/ownership-feedback", status_code=201)
 def submit_ownership_feedback(feedback: OwnershipFeedbackRequest) -> dict:
     """Submit a Day 0/30/90/180/365 first-party ownership experience report."""
-    products = {p["id"] for p in load_curated_products()}
-    if feedback.product_id not in products:
+    if not get_product(feedback.product_id):
         raise HTTPException(status_code=404, detail="Product not found")
     return save_ownership_feedback(feedback.model_dump())

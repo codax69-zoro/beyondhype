@@ -1,0 +1,90 @@
+[
+  {
+    "id": "gold-1",
+    "held_out_group": "product:nothing-ear-a",
+    "platform": "youtube",
+    "raw_text": "Day 1 unboxing: sound clarity is crisp and ANC works nicely. Use code KRISH10.",
+    "description": "Sponsored by Nothing #ad",
+    "expected_disclosure": "declared_sponsor",
+    "expected_duration": "lt_30d",
+    "expected_aspect": "sound_quality",
+    "expected_polarity": "positive"
+  },
+  {
+    "id": "gold-2",
+    "held_out_group": "product:nothing-ear-a",
+    "platform": "youtube",
+    "raw_text": "Bought with my own money. Battery backup holds 6 hours easily.",
+    "description": "Self purchased",
+    "expected_disclosure": "self_purchased_claim",
+    "expected_duration": "launch",
+    "expected_aspect": "battery_longevity",
+    "expected_polarity": "positive"
+  },
+  {
+    "id": "gold-3",
+    "held_out_group": "product:nothing-ear-a",
+    "platform": "reddit",
+    "raw_text": "Using for 7 months now. Mic quality in Mumbai traffic is terrible and unusable.",
+    "description": "",
+    "expected_disclosure": "undetermined",
+    "expected_duration": "180d_plus",
+    "expected_aspect": "mic_quality",
+    "expected_polarity": "negative"
+  },
+  {
+    "id": "gold-4",
+    "held_out_group": "product:nothing-ear-a",
+    "platform": "reddit",
+    "raw_text": "After 4 months of daily gym use, build durability is poor and case hinge broke.",
+    "description": "",
+    "expected_disclosure": "undetermined",
+    "expected_duration": "90_180d",
+    "expected_aspect": "build_durability",
+    "expected_polarity": "negative"
+  },
+  {
+    "id": "gold-5",
+    "held_out_group": "product:realme-buds-air-6-pro",
+    "platform": "youtube",
+    "raw_text": "First impressions: LDAC audio sounds clean and comfort is lightweight.",
+    "description": "Buy here amzn.to/realme6",
+    "expected_disclosure": "affiliate_only",
+    "expected_duration": "lt_30d",
+    "expected_aspect": "comfort",
+    "expected_polarity": "positive"
+  },
+  {
+    "id": "gold-6",
+    "held_out_group": "product:realme-buds-air-6-pro",
+    "platform": "reddit",
+    "raw_text": "2 months in: ANC is badiya and sound is paisa vasool.",
+    "description": "",
+    "expected_disclosure": "undetermined",
+    "expected_duration": "30_90d",
+    "expected_aspect": "anc",
+    "expected_polarity": "positive"
+  },
+  {
+    "id": "gold-7",
+    "held_out_group": "product:realme-buds-air-6-pro",
+    "platform": "reddit",
+    "raw_text": "After 9 months, service center refused replacement and customer support was pathetic.",
+    "description": "",
+    "expected_disclosure": "undetermined",
+    "expected_duration": "180d_plus",
+    "expected_aspect": "after_sales_service",
+    "expected_polarity": "negative"
+  },
+  {
+    "id": "gold-8",
+    "held_out_group": "product:realme-buds-air-6-pro",
+    "platform": "reddit",
+    "raw_text": "6 months update: battery draining fast on left bud and stopped working.",
+    "description": "",
+    "expected_disclosure": "undetermined",
+    "expected_duration": "180d_plus",
+    "expected_aspect": "battery_longevity",
+    "expected_polarity": "negative"
+  }
+]

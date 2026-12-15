@@ -1,0 +1,80 @@
+"""FastAPI application entry point for BeyondHype."""
+
+from fastapi import FastAPI, HTTPException, Query
+
+from backend.app.schemas import OwnershipFeedbackRequest, PriorityProfileRequest
+from backend.app.services.report_service import (
+    compare_products,
+    get_product_report,
+    load_curated_products,
+    recommend_products,
+    save_ownership_feedback,
+)
+
+app = FastAPI(
+    title="BeyondHype API",
+    description="Product Intelligence & Ownership Lifecycle Analytics",
+    version="0.1.0",
+)
+
+
+@app.get("/health")
+def health_check() -> dict[str, str]:
+    """Liveness check endpoint."""
+    return {"status": "ok", "service": "beyondhype"}
+
+
+@app.get("/products")
+def list_products(category: str | None = None) -> list[dict]:
+    """List curated products, optionally filtered by category."""
+    products = load_curated_products()
+    if category:
+        products = [p for p in products if p["category"] == category]
+    return products
+
+
+@app.get("/products/{product_id}/report")
+def read_product_report(
+    product_id: str,
+    preset: str | None = Query(default="balanced"),
+) -> dict:
+    """Return full deterministic metrics and grounded summary for a product."""
+    report = get_product_report(product_id, preset=preset)
+    if not report:
+        raise HTTPException(status_code=404, detail="Product not found")
+    return report
+
+
+@app.get("/compare")
+def compare_two_products(
+    product_a: str,
+    product_b: str,
+    preset: str | None = Query(default="balanced"),
+) -> dict:
+    """Compare two curated products side by side."""
+    result = compare_products(product_a, product_b, preset=preset)
+    if not result:
+        raise HTTPException(status_code=404, detail="One or both products not found")
+    return result
+
+
+@app.post("/recommend")
+def recommend_by_priorities(
+    profile: PriorityProfileRequest,
+    max_price_inr: int | None = Query(default=None, gt=0),
+) -> list[dict]:
+    """Rank curated products according to personalized priority weights."""
+    return recommend_products(
+        preset=profile.preset,
+        overrides=profile.priorities,
+        max_price_inr=max_price_inr,
+    )
+
+
+@app.post("/ownership-feedback", status_code=201)
+def submit_ownership_feedback(feedback: OwnershipFeedbackRequest) -> dict:
+    """Submit a Day 0/30/90/180/365 first-party ownership experience report."""
+    products = {p["id"] for p in load_curated_products()}
+    if feedback.product_id not in products:
+        raise HTTPException(status_code=404, detail="Product not found")
+    return save_ownership_feedback(feedback.model_dump())

@@ -1,0 +1,141 @@
+[
+  {
+    "id": "yt-sony-1",
+    "product_id": "sony-wh-ch720n",
+    "platform": "youtube",
+    "external_id": "yt_demo_1",
+    "author_hash": "creator_a",
+    "url": "https://youtube.com/watch?v=demo1",
+    "raw_text": "Launch review: Lightweight wireless noise cancelling headphones with integrated processor v1 and great sound clarity. Use affiliate link amzn.to/demo1.",
+    "description": "Buy here amzn.to/demo1 #ad"
+  },
+  {
+    "id": "yt-sony-2",
+    "product_id": "sony-wh-ch720n",
+    "platform": "youtube",
+    "external_id": "yt_demo_2",
+    "author_hash": "creator_b",
+    "url": "https://youtube.com/watch?v=demo2",
+    "raw_text": "Day 1 review: Lightweight wireless noise cancelling headphones with integrated processor v1 and solid battery backup up to 35 hours. Good comfort too.",
+    "description": "Sponsored by Sony India"
+  },
+  {
+    "id": "yt-sony-3",
+    "product_id": "sony-wh-ch720n",
+    "platform": "youtube",
+    "external_id": "yt_demo_3",
+    "author_hash": "creator_c",
+    "url": "https://youtube.com/watch?v=demo3",
+    "raw_text": "Bought with my own money for week 1 testing. Sound quality is clean and comfort is lightweight, though mic in traffic is just decent.",
+    "description": "Self purchased review"
+  },
+  {
+    "id": "rd-sony-1",
+    "product_id": "sony-wh-ch720n",
+    "platform": "reddit",
+    "external_id": "rd_demo_1",
+    "author_hash": "owner_1",
+    "url": "https://reddit.com/r/IndiaTech/comments/demo1",
+    "raw_text": "Using for 8 months daily in Mumbai commute. Sound quality and ANC are great, comfort is good, but hinge feels loose and mic in traffic is terrible."
+  },
+  {
+    "id": "rd-sony-2",
+    "product_id": "sony-wh-ch720n",
+    "platform": "reddit",
+    "external_id": "rd_demo_2",
+    "author_hash": "owner_2",
+    "url": "https://reddit.com/r/headphones/comments/demo2",
+    "raw_text": "After 7 months of usage, ear cushions started peeling and Sony service center asked ₹2500 for replacement earpads. Battery backup is still solid though."
+  },
+  {
+    "id": "rd-sony-3",
+    "product_id": "sony-wh-ch720n",
+    "platform": "reddit",
+    "external_id": "rd_demo_3",
+    "author_hash": "owner_3",
+    "url": "https://reddit.com/r/GadgetsIndia/comments/demo3",
+    "raw_text": "Using for 10 months now. Sound clarity with EQ is amazing and battery lasts 30+ hours. Build plastic creaks a bit and outdoor call mic is bad."
+  },
+  {
+    "id": "rd-sony-4",
+    "product_id": "sony-wh-ch720n",
+    "platform": "reddit",
+    "external_id": "rd_demo_4",
+    "author_hash": "owner_4",
+    "url": "https://reddit.com/r/IndiaTech/comments/demo4",
+    "raw_text": "2 months in: lightweight comfort is badiya for 3 hour study sessions and ANC cuts AC noise well."
+  },
+  {
+    "id": "rd-sony-5",
+    "product_id": "sony-wh-ch720n",
+    "platform": "reddit",
+    "external_id": "rd_demo_5",
+    "author_hash": "owner_5",
+    "url": "https://reddit.com/r/IndiaTech/comments/demo5",
+    "raw_text": "After 6 months my left hinge cracked slightly. Sound is still great, but build durability is poor for Rs 9990."
+  },
+  {
+    "id": "rd-sony-6",
+    "product_id": "sony-wh-ch720n",
+    "platform": "reddit",
+    "external_id": "rd_demo_6",
+    "author_hash": "owner_6",
+    "url": "https://reddit.com/r/GadgetsIndia/comments/demo6",
+    "raw_text": "Using for 9 months. Sound is solid, comfort is fine, service center support in Pune was slow for warranty replacement."
+  },
+  {
+    "id": "rd-sony-7",
+    "product_id": "sony-wh-ch720n",
+    "platform": "reddit",
+    "external_id": "rd_demo_7",
+    "author_hash": "owner_7",
+    "url": "https://reddit.com/r/IndiaTech/comments/demo7",
+    "raw_text": "11 months update: sound and ANC remain reliable, battery backup slightly degraded from 35 hrs to 26 hrs, mic unusable in noisy metro."
+  },
+  {
+    "id": "rd-sony-8",
+    "product_id": "sony-wh-ch720n",
+    "platform": "reddit",
+    "external_id": "rd_demo_8",
+    "author_hash": "owner_8",
+    "url": "https://reddit.com/r/headphones/comments/demo8",
+    "raw_text": "Used for 4 months. Sound quality is clean and comfort is great for travel, though plastic build feels fragile."
+  },
+  {
+    "id": "rd-sony-9",
+    "product_id": "sony-wh-ch720n",
+    "platform": "reddit",
+    "external_id": "rd_demo_9",
+    "author_hash": "owner_9",
+    "url": "https://reddit.com/r/IndiaTech/comments/demo9",
+    "raw_text": "6 months review: sound quality is very good and paisa vasool on sale, but mic quality outdoors is bekaar."
+  },
+  {
+    "id": "rd-sony-10",
+    "product_id": "sony-wh-ch720n",
+    "platform": "reddit",
+    "external_id": "rd_demo_10",
+    "author_hash": "owner_10",
+    "url": "https://reddit.com/r/GadgetsIndia/comments/demo10",
+    "raw_text": "Using for 12 months: sound quality is great, ANC good, ear cushions peeling and build durability disappointing."
+  },
+  {
+    "id": "yt-op-1",
+    "product_id": "oneplus-buds-3",
+    "platform": "youtube",
+    "external_id": "yt_op_1",
+    "author_hash": "creator_op_1",
+    "url": "https://youtube.com/watch?v=op1",
+    "raw_text": "Launch week review: Dual dynamic drivers deliver punchy bass and 49dB adaptive noise cancellation is impressive for Rs 5499.",
+    "description": "Buy via amzn.to/op1"
+  },
+  {
+    "id": "rd-op-1",
+    "product_id": "oneplus-buds-3",
+    "platform": "reddit",
+    "external_id": "rd_op_1",
+    "author_hash": "owner_op_1",
+    "url": "https://reddit.com/r/IndiaTech/comments/op1",
+    "raw_text": "After 7 months, left bud battery draining fast within 2 hours while right bud is fine. Sound quality and sliding volume control remain great."
+  }
+]

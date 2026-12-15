@@ -1,0 +1,170 @@
+[
+  {
+    "id": "sony-wh-ch720n",
+    "name": "Sony WH-CH720N",
+    "brand": "Sony",
+    "category": "headphones",
+    "price_inr": 9990,
+    "launch_date": "2023-03-15",
+    "official_marketing_phrases": [
+      "lightweight wireless noise cancelling headphones",
+      "integrated processor v1",
+      "up to 35 hours battery life",
+      "precise voice pickup technology"
+    ]
+  },
+  {
+    "id": "oneplus-buds-3",
+    "name": "OnePlus Buds 3",
+    "brand": "OnePlus",
+    "category": "earbuds",
+    "price_inr": 5499,
+    "launch_date": "2024-01-23",
+    "official_marketing_phrases": [
+      "dual dynamic drivers",
+      "49db adaptive noise cancellation",
+      "sliding volume control",
+      "up to 44 hours playback"
+    ]
+  },
+  {
+    "id": "cmf-buds-pro-2",
+    "name": "CMF Buds Pro 2",
+    "brand": "CMF by Nothing",
+    "category": "earbuds",
+    "price_inr": 4299,
+    "launch_date": "2024-07-08",
+    "official_marketing_phrases": [
+      "customizable smart dial",
+      "50db hybrid anc",
+      "dual driver acoustics",
+      "spatial audio effect"
+    ]
+  },
+  {
+    "id": "nothing-ear-a",
+    "name": "Nothing Ear (a)",
+    "brand": "Nothing",
+    "category": "earbuds",
+    "price_inr": 7999,
+    "launch_date": "2024-04-18",
+    "official_marketing_phrases": [
+      "45db active noise cancellation",
+      "chatgpt integration",
+      "clear voice technology",
+      "42.5 hours total playback"
+    ]
+  },
+  {
+    "id": "realme-buds-air-6-pro",
+    "name": "Realme Buds Air 6 Pro",
+    "brand": "Realme",
+    "category": "earbuds",
+    "price_inr": 4999,
+    "launch_date": "2024-06-20",
+    "official_marketing_phrases": [
+      "50db smart active noise cancellation",
+      "hi-fi quality dual drivers",
+      "360 spatial audio",
+      "ldac hd audio codec"
+    ]
+  },
+  {
+    "id": "soundcore-q20i",
+    "name": "Soundcore by Anker Q20i",
+    "brand": "Soundcore",
+    "category": "headphones",
+    "price_inr": 4499,
+    "launch_date": "2023-06-01",
+    "official_marketing_phrases": [
+      "hybrid active noise cancellation",
+      "hi-res audio",
+      "40 hours anc playtime",
+      "bassup technology"
+    ]
+  },
+  {
+    "id": "jbl-tune-770nc",
+    "name": "JBL Tune 770NC",
+    "brand": "JBL",
+    "category": "headphones",
+    "price_inr": 5999,
+    "launch_date": "2023-08-10",
+    "official_marketing_phrases": [
+      "adaptive noise cancelling",
+      "jbl pure bass sound",
+      "up to 70 hours battery life",
+      "speed charge"
+    ]
+  },
+  {
+    "id": "oppo-enco-air-3-pro",
+    "name": "OPPO Enco Air 3 Pro",
+    "brand": "OPPO",
+    "category": "earbuds",
+    "price_inr": 4999,
+    "launch_date": "2023-07-04",
+    "official_marketing_phrases": [
+      "bamboo fiber diaphragm",
+      "49db adaptive anc",
+      "ldac support",
+      "oppo alive audio"
+    ]
+  },
+  {
+    "id": "samsung-galaxy-buds-fe",
+    "name": "Samsung Galaxy Buds FE",
+    "brand": "Samsung",
+    "category": "earbuds",
+    "price_inr": 7999,
+    "launch_date": "2023-10-05",
+    "official_marketing_phrases": [
+      "wingtip ergonomic fit",
+      "powerful active noise cancellation",
+      "enriched bass sound",
+      "three-microphone call clarity"
+    ]
+  },
+  {
+    "id": "sennheiser-accentum",
+    "name": "Sennheiser Accentum Wireless",
+    "brand": "Sennheiser",
+    "category": "headphones",
+    "price_inr": 11990,
+    "launch_date": "2023-10-12",
+    "official_marketing_phrases": [
+      "50 hour battery life",
+      "hybrid anc",
+      "sennheiser signature sound",
+      "built-in 5-band equalizer"
+    ]
+  },
+  {
+    "id": "boat-nirvana-ion-anc",
+    "name": "boAt Nirvana Ion ANC",
+    "brand": "boAt",
+    "category": "earbuds",
+    "price_inr": 2499,
+    "launch_date": "2023-09-25",
+    "official_marketing_phrases": [
+      "120 hours playback",
+      "32db active noise cancellation",
+      "crystal bionic sound",
+      "enx technology"
+    ]
+  },
+  {
+    "id": "sony-wf-c700n",
+    "name": "Sony WF-C700N",
+    "brand": "Sony",
+    "category": "earbuds",
+    "price_inr": 7990,
+    "launch_date": "2023-04-20",
+    "official_marketing_phrases": [
+      "digital noise cancelling",
+      "all-day comfort",
+      "dsee sound enhancement",
+      "wind noise reduction structure"
+    ]
+  }
+]

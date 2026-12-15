@@ -1,0 +1,294 @@
+"""Deterministic statistical engine for BeyondHype."""
+
+import math
+from collections import defaultdict
+from typing import Any
+
+import numpy as np
+
+from pipeline.models import ASPECTS, DURATION_BUCKETS, MIN_ASPECT_SAMPLES, AspectMention
+
+PRIORITY_WEIGHTS: dict[str, float] = {
+    "low": 1.0,
+    "medium": 2.0,
+    "high": 3.0,
+    "essential": 4.0,
+}
+
+PERSONA_PRESETS: dict[str, dict[str, str]] = {
+    "music_lover": {
+        "sound_quality": "essential",
+        "anc": "high",
+        "comfort": "medium",
+        "battery_longevity": "medium",
+        "mic_quality": "low",
+        "build_durability": "medium",
+        "after_sales_service": "low",
+    },
+    "office_calls": {
+        "sound_quality": "medium",
+        "anc": "high",
+        "comfort": "essential",
+        "battery_longevity": "high",
+        "mic_quality": "essential",
+        "build_durability": "medium",
+        "after_sales_service": "medium",
+    },
+    "traveller": {
+        "sound_quality": "medium",
+        "anc": "essential",
+        "comfort": "high",
+        "battery_longevity": "essential",
+        "mic_quality": "medium",
+        "build_durability": "high",
+        "after_sales_service": "medium",
+    },
+    "balanced": {aspect: "medium" for aspect in ASPECTS},
+}
+
+
+def _positive_rate(scores: list[float], weights: list[float] | None = None) -> float:
+    if not scores:
+        return 0.0
+    positives = np.array([1.0 if s > 0.05 else 0.0 for s in scores], dtype=float)
+    if weights is None:
+        return float(np.mean(positives))
+    w = np.array(weights, dtype=float)
+    if np.sum(w) <= 0:
+        return float(np.mean(positives))
+    return float(np.sum(positives * w) / np.sum(w))
+
+
+def author_clustered_bootstrap_ci(
+    mentions: list[AspectMention],
+    n_bootstrap: int = 400,
+    seed: int = 42,
+) -> tuple[float, float]:
+    """Compute 95% confidence interval resampling at the author_hash cluster level."""
+    if not mentions:
+        return 0.0, 0.0
+
+    by_author: dict[str, list[float]] = defaultdict(list)
+    for m in mentions:
+        by_author[m.author_hash].append(1.0 if m.sentiment_score > 0.05 else 0.0)
+
+    author_means = [float(np.mean(vals)) for vals in by_author.values()]
+    if len(author_means) == 1:
+        val = round(author_means[0] * 100.0, 1)
+        return val, val
+
+    rng = np.random.default_rng(seed)
+    arr = np.array(author_means, dtype=float)
+    n_clusters = len(arr)
+    samples = np.empty(n_bootstrap, dtype=float)
+    for idx in range(n_bootstrap):
+        draw = rng.choice(arr, size=n_clusters, replace=True)
+        samples[idx] = float(np.mean(draw))
+
+    low, high = np.percentile(samples, [2.5, 97.5])
+    return round(float(low) * 100.0, 1), round(float(high) * 100.0, 1)
+
+
+def compute_creator_owner_divergence(mentions: list[AspectMention]) -> dict[str, Any]:
+    """Compute creator vs. owner sentiment divergence with unweighted/weighted sensitivity."""
+    creator_types = {"sponsored_creator", "independent_creator"}
+    owner_types = {"initial_impression", "short_term_owner", "long_term_owner"}
+
+    creator_mentions = [m for m in mentions if m.evidence_type in creator_types]
+    owner_mentions = [m for m in mentions if m.evidence_type in owner_types]
+
+    creator_unweighted = _positive_rate([m.sentiment_score for m in creator_mentions]) * 100.0
+    owner_unweighted = _positive_rate([m.sentiment_score for m in owner_mentions]) * 100.0
+
+    owner_weights = [
+        max(m.ownership_confidence, 0.1) * max(m.specificity_score, 0.1) for m in owner_mentions
+    ]
+    owner_weighted = _positive_rate(
+        [m.sentiment_score for m in owner_mentions], owner_weights
+    ) * 100.0
+
+    divergence_pts = round(owner_unweighted - creator_unweighted, 1)
+    sensitivity_delta = round(abs(owner_weighted - owner_unweighted), 1)
+    ci_low, ci_high = author_clustered_bootstrap_ci(owner_mentions)
+
+    return {
+        "creator_positive_pct": round(creator_unweighted, 1),
+        "owner_positive_pct": round(owner_unweighted, 1),
+        "owner_weighted_positive_pct": round(owner_weighted, 1),
+        "divergence_pts": divergence_pts,
+        "sensitivity_delta_pts": sensitivity_delta,
+        "owner_ci_95": [ci_low, ci_high],
+        "creator_author_count": len({m.author_hash for m in creator_mentions}),
+        "owner_author_count": len({m.author_hash for m in owner_mentions}),
+    }
+
+
+def compute_lifecycle_cohorts(mentions: list[AspectMention]) -> list[dict[str, Any]]:
+    """Aggregate sentiment across ownership duration cohorts."""
+    cohorts: list[dict[str, Any]] = []
+    for bucket in DURATION_BUCKETS:
+        if bucket == "unknown":
+            continue
+        bucket_mentions = [m for m in mentions if m.ownership_duration_bucket == bucket]
+        unique_authors = len({m.author_hash for m in bucket_mentions})
+        if not bucket_mentions:
+            cohorts.append(
+                {
+                    "bucket": bucket,
+                    "positive_pct": None,
+                    "sample_authors": 0,
+                    "status": "insufficient_data",
+                }
+            )
+            continue
+
+        pos_pct = round(_positive_rate([m.sentiment_score for m in bucket_mentions]) * 100.0, 1)
+        cohorts.append(
+            {
+                "bucket": bucket,
+                "positive_pct": pos_pct,
+                "sample_authors": unique_authors,
+                "status": "ok" if unique_authors >= 3 else "low_sample",
+            }
+        )
+    return cohorts
+
+
+def compute_aspect_breakdown(
+    mentions: list[AspectMention],
+    min_samples: int = MIN_ASPECT_SAMPLES,
+) -> dict[str, dict[str, Any]]:
+    """Compute per-aspect scores enforcing the Insufficient Data guard."""
+    result: dict[str, dict[str, Any]] = {}
+    for aspect in ASPECTS:
+        aspect_mentions = [m for m in mentions if m.aspect == aspect]
+        unique_authors = len({m.author_hash for m in aspect_mentions})
+        if unique_authors < min_samples:
+            result[aspect] = {
+                "status": "insufficient_data",
+                "score": None,
+                "sample_authors": unique_authors,
+                "ci_95": None,
+                "evidence_ids": [m.source_id for m in aspect_mentions[:3]],
+            }
+            continue
+
+        pos_pct = round(_positive_rate([m.sentiment_score for m in aspect_mentions]) * 100.0, 1)
+        ci_low, ci_high = author_clustered_bootstrap_ci(aspect_mentions)
+        result[aspect] = {
+            "status": "ok",
+            "score": pos_pct,
+            "sample_authors": unique_authors,
+            "ci_95": [ci_low, ci_high],
+            "evidence_ids": [m.source_id for m in aspect_mentions[:5]],
+        }
+    return result
+
+
+def rank_silent_dealbreakers(
+    mentions: list[AspectMention],
+    user_priorities: dict[str, str] | None = None,
+) -> list[dict[str, Any]]:
+    """Rank minority severe issues using D = F * S * R * C.
+
+    Explicitly reports observed share among sampled discussions, never product failure rate.
+    """
+    priorities = user_priorities or PERSONA_PRESETS["balanced"]
+    severity_map = {"low": 0.25, "moderate": 0.6, "high": 1.0}
+    dealbreakers: list[dict[str, Any]] = []
+
+    for aspect in ASPECTS:
+        aspect_mentions = [m for m in mentions if m.aspect == aspect]
+        unique_authors = {m.author_hash for m in aspect_mentions}
+        if not unique_authors:
+            continue
+
+        neg_mentions = [m for m in aspect_mentions if m.sentiment_score <= -0.2]
+        neg_authors = {m.author_hash for m in neg_mentions}
+        if not neg_authors:
+            continue
+
+        freq = len(neg_authors) / len(unique_authors)
+        avg_severity = float(np.mean([severity_map.get(m.severity, 0.5) for m in neg_mentions]))
+        priority_level = priorities.get(aspect, "medium")
+        relevance = PRIORITY_WEIGHTS.get(priority_level, 2.0) / 4.0
+        confidence = float(
+            np.mean(
+                [
+                    (m.ownership_confidence + m.specificity_score) / 2.0
+                    for m in neg_mentions
+                ]
+            )
+        )
+        # Mild sample-size dampening so a single complaint doesn't dominate 20-author issues
+        sample_scale = min(math.log1p(len(neg_authors)) / math.log1p(5), 1.0)
+        d_score = round(freq * avg_severity * relevance * confidence * sample_scale, 4)
+
+        dealbreakers.append(
+            {
+                "aspect": aspect,
+                "dealbreaker_score": d_score,
+                "reported_authors": len(neg_authors),
+                "sampled_authors": len(unique_authors),
+                "summary_note": (
+                    f"Reported by {len(neg_authors)} of {len(unique_authors)} "
+                    f"sampled discussions mentioning {aspect.replace('_', ' ')}."
+                ),
+                "evidence_ids": [m.source_id for m in neg_mentions[:4]],
+            }
+        )
+
+    dealbreakers.sort(key=lambda item: item["dealbreaker_score"], reverse=True)
+    return dealbreakers[:5]
+
+
+def compute_personalized_suitability(
+    aspect_breakdown: dict[str, dict[str, Any]],
+    user_priorities: dict[str, str],
+) -> dict[str, Any]:
+    """Compute Multi-Criteria Decision Analysis (MCDA) suitability score (0-100)."""
+    weighted_sum = 0.0
+    total_weight = 0.0
+    missing_essential: list[str] = []
+    compromises: list[str] = []
+
+    for aspect in ASPECTS:
+        weight = PRIORITY_WEIGHTS.get(user_priorities.get(aspect, "medium"), 2.0)
+        info = aspect_breakdown.get(aspect, {"status": "insufficient_data", "score": None})
+        if info["status"] != "ok" or info["score"] is None:
+            if weight >= 3.0:
+                missing_essential.append(aspect)
+            continue
+
+        score = float(info["score"])
+        weighted_sum += score * weight
+        total_weight += weight
+        if weight >= 3.0 and score < 65.0:
+            compromises.append(f"{aspect.replace('_', ' ')} ({score}%)")
+
+    if total_weight == 0:
+        return {
+            "suitability_score": None,
+            "verdict": "Insufficient Data",
+            "compromises": compromises,
+            "missing_high_priority_aspects": missing_essential,
+        }
+
+    # Apply conservative uncertainty penalty when high-priority aspects lack data
+    uncertainty_penalty = len(missing_essential) * 5.0
+    raw_score = (weighted_sum / total_weight) - uncertainty_penalty
+    final_score = round(max(0.0, min(100.0, raw_score)), 1)
+
+    if final_score >= 80.0 and not compromises:
+        verdict = "Strong Fit"
+    elif final_score >= 65.0:
+        verdict = "Suitable with Compromises"
+    else:
+        verdict = "Poor Fit for Priorities"
+
+    return {
+        "suitability_score": final_score,
+        "verdict": verdict,
+        "compromises": compromises,
+        "missing_high_priority_aspects": missing_essential,
+    }

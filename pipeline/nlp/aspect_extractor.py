@@ -36,24 +36,30 @@ ASPECT_KEYWORDS: dict[str, re.Pattern[str]] = {
 }
 
 _POS_WORDS = {
-    "great", "excellent", "good", "solid", "clean", "clear", "amazing", "best",
-    "reliable", "impressive", "comfortable", "crisp", "punchy", "worth", "love",
-    "value", "strong", "decent", "fine", "smooth",
+    "great", "excellent", "good", "solid", "clean", "clear", "clarity", "amazing",
+    "best", "reliable", "impressive", "comfortable", "lightweight", "crisp",
+    "punchy", "worth", "love", "value", "strong", "decent", "fine", "smooth",
+    "unbeatable", "ergonomic", "balanced", "securely", "helpful", "awesome",
 }
 _NEG_WORDS = {
     "bad", "poor", "terrible", "worst", "awful", "horrible", "issue", "problem",
     "broken", "defective", "broke", "crack", "cracked", "peeling", "loose",
     "drain", "draining", "degraded", "degradation", "muffled", "unusable",
-    "pathetic", "nightmare", "useless", "disappointed", "stopped", "dead",
-    "overheating", "disconnect", "dropping", "hard", "painful", "expensive",
+    "pathetic", "nightmare", "useless", "disappointed", "disappointing", "stopped",
+    "dead", "overheating", "disconnect", "dropping", "hard", "painful",
+    "expensive", "fragile", "creaks", "scratches", "slow", "corroded", "muddy",
+    "weak", "tight", "heavy",
 }
 _SEVERE_MARKERS = {
     "dead", "broken", "defective", "broke", "cracked", "unusable",
-    "nightmare", "pathetic", "stopped", "peeling", "degradation",
+    "nightmare", "pathetic", "stopped", "peeling", "degradation", "corroded",
 }
 _NEGATORS = {"not", "no", "never", "hardly", "barely", "dont", "don't", "isnt", "isn't"}
 
-_SENTENCE_SPLIT_RE = re.compile(r"(?<=[.!?])\s+|\n+")
+_SENTENCE_SPLIT_RE = re.compile(
+    r"(?<=[.!?])\s+|\n+|;\s+|,\s+(?=(?:but|though|although|however|yet|while)\b)",
+    re.IGNORECASE,
+)
 
 
 def _score_sentence_sentiment(sentence: str) -> tuple[float, str]:

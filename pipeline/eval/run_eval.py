@@ -1,4 +1,4 @@
-"""Four-pillar benchmark evaluation runner for BeyondHype."""
+"""Four-pillar benchmark evaluation and baseline ablation runner for BeyondHype."""
 
 import json
 from pathlib import Path
@@ -6,7 +6,7 @@ from typing import Any
 
 from sklearn.metrics import f1_score
 
-from backend.app.services.report_service import get_product_report
+from backend.app.services.report_service import get_product_report, load_curated_products
 from pipeline.cleaning.normalizer import normalize_hinglish_text
 from pipeline.models import SourceRecord
 from pipeline.nlp.aspect_extractor import extract_aspect_mentions
@@ -66,20 +66,38 @@ def evaluate_nlp_pipeline(gold_path: Path = GOLD_PATH) -> dict[str, Any]:
         pol_true.append(row["expected_polarity"])
         pol_pred.append(pred_polarity)
 
-    grounding_checks = []
-    for pid in ("sony-wh-ch720n", "oneplus-buds-3", "cmf-buds-pro-2"):
+    grounding_and_ablation = []
+    for product in load_curated_products():
+        pid = product["id"]
         rep = get_product_report(pid)
-        if rep:
-            grounding_checks.append(
-                {
-                    "product_id": pid,
-                    "validated": rep["summary"]["validated"],
-                    "sensitivity_delta_pts": rep["metrics"]["divergence"]["sensitivity_delta_pts"],
-                }
-            )
+        if not rep:
+            continue
+        metrics = rep["metrics"]
+        div = metrics["divergence"]
+        cohorts = metrics["lifecycle_cohorts"]
+        long_term = next((c["positive_pct"] for c in cohorts if c["bucket"] == "180d_plus"), None)
+        naive_aggregate_pct = round(
+            (div["creator_positive_pct"] + div["owner_positive_pct"]) / 2.0, 1
+        )
+        grounding_and_ablation.append(
+            {
+                "product_id": pid,
+                "validated": rep["summary"]["validated"],
+                "naive_aggregate_pct": naive_aggregate_pct,
+                "creator_pct": div["creator_positive_pct"],
+                "owner_pct": div["owner_positive_pct"],
+                "long_term_180d_pct": long_term,
+                "divergence_pts": div["divergence_pts"],
+                "sensitivity_delta_pts": div["sensitivity_delta_pts"],
+                "top_dealbreaker": (
+                    metrics["dealbreakers"][0]["aspect"] if metrics["dealbreakers"] else None
+                ),
+            }
+        )
 
     return {
         "benchmark_samples": len(items),
+        "held_out_groups": len({r["held_out_group"] for r in items}),
         "disclosure_macro_f1": round(
             float(f1_score(disc_true, disc_pred, average="macro", zero_division=0)), 4
         ),
@@ -89,7 +107,7 @@ def evaluate_nlp_pipeline(gold_path: Path = GOLD_PATH) -> dict[str, Any]:
         "aspect_polarity_macro_f1": round(
             float(f1_score(pol_true, pol_pred, average="macro", zero_division=0)), 4
         ),
-        "grounding_and_sensitivity": grounding_checks,
+        "grounding_and_ablation": grounding_and_ablation,
     }
 
 

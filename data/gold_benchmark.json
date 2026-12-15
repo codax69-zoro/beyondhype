@@ -86,5 +86,181 @@
     "expected_duration": "180d_plus",
     "expected_aspect": "battery_longevity",
     "expected_polarity": "negative"
+  },
+  {
+    "id": "gold-9",
+    "held_out_group": "product:sennheiser-accentum",
+    "platform": "youtube",
+    "raw_text": "Launch review: Sound clarity is excellent for studio tracks.",
+    "description": "Review unit provided by Sennheiser",
+    "expected_disclosure": "declared_sponsor",
+    "expected_duration": "launch",
+    "expected_aspect": "sound_quality",
+    "expected_polarity": "positive"
+  },
+  {
+    "id": "gold-10",
+    "held_out_group": "product:sennheiser-accentum",
+    "platform": "reddit",
+    "raw_text": "Using for 1 year: battery backup is still solid and lasts 45 hours.",
+    "description": "",
+    "expected_disclosure": "undetermined",
+    "expected_duration": "180d_plus",
+    "expected_aspect": "battery_longevity",
+    "expected_polarity": "positive"
+  },
+  {
+    "id": "gold-11",
+    "held_out_group": "product:sennheiser-accentum",
+    "platform": "reddit",
+    "raw_text": "3 weeks in: clamping comfort is painful during 2 hour calls.",
+    "description": "",
+    "expected_disclosure": "undetermined",
+    "expected_duration": "lt_30d",
+    "expected_aspect": "comfort",
+    "expected_polarity": "negative"
+  },
+  {
+    "id": "gold-12",
+    "held_out_group": "product:sennheiser-accentum",
+    "platform": "reddit",
+    "raw_text": "After 5 months, ANC is good for flights and cuts engine noise.",
+    "description": "",
+    "expected_disclosure": "undetermined",
+    "expected_duration": "90_180d",
+    "expected_aspect": "anc",
+    "expected_polarity": "positive"
+  },
+  {
+    "id": "gold-13",
+    "held_out_group": "product:boat-nirvana-ion-anc",
+    "platform": "youtube",
+    "raw_text": "Launch week review: Massive bass sound and great battery.",
+    "description": "Check fkrt.it/boation",
+    "expected_disclosure": "affiliate_only",
+    "expected_duration": "launch",
+    "expected_aspect": "sound_quality",
+    "expected_polarity": "positive"
+  },
+  {
+    "id": "gold-14",
+    "held_out_group": "product:boat-nirvana-ion-anc",
+    "platform": "reddit",
+    "raw_text": "6 months review: mic quality outdoors is bekaar and muffled.",
+    "description": "",
+    "expected_disclosure": "undetermined",
+    "expected_duration": "180d_plus",
+    "expected_aspect": "mic_quality",
+    "expected_polarity": "negative"
+  },
+  {
+    "id": "gold-15",
+    "held_out_group": "product:boat-nirvana-ion-anc",
+    "platform": "reddit",
+    "raw_text": "45 days usage: build plastic cracked and lid feels loose.",
+    "description": "",
+    "expected_disclosure": "undetermined",
+    "expected_duration": "30_90d",
+    "expected_aspect": "build_durability",
+    "expected_polarity": "negative"
+  },
+  {
+    "id": "gold-16",
+    "held_out_group": "product:boat-nirvana-ion-anc",
+    "platform": "reddit",
+    "raw_text": "After 8 months, service center denied warranty and customer support is bad.",
+    "description": "",
+    "expected_disclosure": "undetermined",
+    "expected_duration": "180d_plus",
+    "expected_aspect": "after_sales_service",
+    "expected_polarity": "negative"
+  },
+  {
+    "id": "gold-17",
+    "held_out_group": "product:jbl-tune-770nc",
+    "platform": "youtube",
+    "raw_text": "Not sponsored: Battery lasts 65 hours and sound is punchy.",
+    "description": "Purchased it myself",
+    "expected_disclosure": "self_purchased_claim",
+    "expected_duration": "launch",
+    "expected_aspect": "battery_longevity",
+    "expected_polarity": "positive"
+  },
+  {
+    "id": "gold-18",
+    "held_out_group": "product:jbl-tune-770nc",
+    "platform": "reddit",
+    "raw_text": "3 months in: ANC is not good on metro commute and feels weak.",
+    "description": "",
+    "expected_disclosure": "undetermined",
+    "expected_duration": "90_180d",
+    "expected_aspect": "anc",
+    "expected_polarity": "negative"
+  },
+  {
+    "id": "gold-19",
+    "held_out_group": "product:jbl-tune-770nc",
+    "platform": "reddit",
+    "raw_text": "10 months update: build hinge is sturdy and reliable.",
+    "description": "",
+    "expected_disclosure": "undetermined",
+    "expected_duration": "180d_plus",
+    "expected_aspect": "build_durability",
+    "expected_polarity": "positive"
+  },
+  {
+    "id": "gold-20",
+    "held_out_group": "product:jbl-tune-770nc",
+    "platform": "reddit",
+    "raw_text": "2 weeks in: comfort is fine for short sessions.",
+    "description": "",
+    "expected_disclosure": "undetermined",
+    "expected_duration": "lt_30d",
+    "expected_aspect": "comfort",
+    "expected_polarity": "positive"
+  },
+  {
+    "id": "gold-21",
+    "held_out_group": "product:oppo-enco-air-3-pro",
+    "platform": "youtube",
+    "raw_text": "Paid promotion: LDAC vocals and clarity sound amazing.",
+    "description": "In collaboration with OPPO",
+    "expected_disclosure": "declared_sponsor",
+    "expected_duration": "launch",
+    "expected_aspect": "sound_quality",
+    "expected_polarity": "positive"
+  },
+  {
+    "id": "gold-22",
+    "held_out_group": "product:oppo-enco-air-3-pro",
+    "platform": "reddit",
+    "raw_text": "11 months review: battery backup degraded to 3 hours.",
+    "description": "",
+    "expected_disclosure": "undetermined",
+    "expected_duration": "180d_plus",
+    "expected_aspect": "battery_longevity",
+    "expected_polarity": "negative"
+  },
+  {
+    "id": "gold-23",
+    "held_out_group": "product:oppo-enco-air-3-pro",
+    "platform": "reddit",
+    "raw_text": "60 days usage: comfort is lightweight and great for running.",
+    "description": "",
+    "expected_disclosure": "undetermined",
+    "expected_duration": "30_90d",
+    "expected_aspect": "comfort",
+    "expected_polarity": "positive"
+  },
+  {
+    "id": "gold-24",
+    "held_out_group": "product:oppo-enco-air-3-pro",
+    "platform": "reddit",
+    "raw_text": "4 months in: mic call quality in traffic is poor.",
+    "description": "",
+    "expected_disclosure": "undetermined",
+    "expected_duration": "90_180d",
+    "expected_aspect": "mic_quality",
+    "expected_polarity": "negative"
   }
 ]

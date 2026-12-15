@@ -85,10 +85,12 @@ class TestStatsGroundingAndAPI(unittest.TestCase):
 
     def test_eval_benchmark_runs(self) -> None:
         metrics = evaluate_nlp_pipeline()
-        self.assertEqual(metrics["benchmark_samples"], 8)
-        self.assertGreaterEqual(metrics["disclosure_macro_f1"], 0.8)
-        self.assertGreaterEqual(metrics["duration_macro_f1"], 0.8)
-        self.assertTrue(all(g["validated"] for g in metrics["grounding_and_sensitivity"]))
+        self.assertEqual(metrics["benchmark_samples"], 24)
+        self.assertGreaterEqual(metrics["disclosure_macro_f1"], 0.85)
+        self.assertGreaterEqual(metrics["duration_macro_f1"], 0.85)
+        self.assertGreaterEqual(metrics["aspect_polarity_macro_f1"], 0.8)
+        self.assertEqual(len(metrics["grounding_and_ablation"]), 12)
+        self.assertTrue(all(g["validated"] for g in metrics["grounding_and_ablation"]))
 
     def test_fastapi_endpoints(self) -> None:
         client = TestClient(app)
@@ -117,12 +119,12 @@ class TestStatsGroundingAndAPI(unittest.TestCase):
 
         rec = client.post("/recommend", json={"preset": "music_lover"})
         self.assertEqual(rec.status_code, 200)
-        top = rec.json()[0]
+        ranked = rec.json()
+        self.assertEqual(len(ranked), 12)
+        top = ranked[0]
         self.assertIsNotNone(top["suitability"]["suitability_score"])
-        self.assertIn(
-            top["product"]["id"],
-            {"oneplus-buds-3", "sony-wh-ch720n", "cmf-buds-pro-2"},
-        )
+        self.assertGreaterEqual(top["suitability"]["suitability_score"], 0.0)
+        self.assertLessEqual(top["suitability"]["suitability_score"], 100.0)
 
         fb_post = client.post(
             "/ownership-feedback",

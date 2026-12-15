@@ -27,6 +27,37 @@ def resolve_priorities(
     return base
 
 
+def _first_party_as_sources(product_id: str) -> list[dict[str, Any]]:
+    """Convert submitted Page 5 ownership check-ins into first-party source records."""
+    reports = db.list_user_ownership_reports(product_id=product_id)
+    converted: list[dict[str, Any]] = []
+    for item in reports:
+        text = (item.get("issues_text") or "").strip()
+        if not text:
+            continue
+        stage_day = int(item.get("stage_day", 0))
+        duration_prefix = f"Using for {stage_day} days. " if stage_day > 0 else "Day 0 purchase. "
+        converted.append(
+            {
+                "id": item["id"],
+                "product_id": product_id,
+                "platform": "first_party",
+                "external_id": item["id"],
+                "author_hash": f"fp_{item['id']}",
+                "url": "/ownership",
+                "published_at": item.get("created_at"),
+                "raw_text": f"{duration_prefix}{text}",
+                "description": "Self purchased first-party ownership check-in",
+            }
+        )
+    return converted
+
+
+def get_combined_sources(product_id: str) -> list[dict[str, Any]]:
+    """Combine permitted API/seed sources with first-party ownership reports."""
+    return db.get_sources_for_product(product_id) + _first_party_as_sources(product_id)
+
+
 def get_product_report(
     product_id: str,
     preset: str | None = None,
@@ -38,7 +69,7 @@ def get_product_report(
         return None
 
     priorities = resolve_priorities(preset=preset, overrides=overrides)
-    raw_sources = db.get_sources_for_product(product_id)
+    raw_sources = get_combined_sources(product_id)
     metrics = build_product_metrics(
         product=product,
         raw_sources=raw_sources,
@@ -81,7 +112,7 @@ def recommend_products(
     for product in db.list_products():
         if max_price_inr is not None and product["price_inr"] > max_price_inr:
             continue
-        raw_sources = db.get_sources_for_product(product["id"])
+        raw_sources = get_combined_sources(product["id"])
         metrics = build_product_metrics(
             product=product,
             raw_sources=raw_sources,

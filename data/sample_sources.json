@@ -130,6 +130,16 @@
     "description": "Buy via amzn.to/op1"
   },
   {
+    "id": "yt-op-2",
+    "product_id": "oneplus-buds-3",
+    "platform": "youtube",
+    "external_id": "yt_op_2",
+    "author_hash": "creator_op_2",
+    "url": "https://youtube.com/watch?v=op2",
+    "raw_text": "Day 1 review: Dual dynamic drivers with 49dB adaptive noise cancellation and sliding volume control feel super smooth.",
+    "description": "In collaboration with OnePlus #ad"
+  },
+  {
     "id": "rd-op-1",
     "product_id": "oneplus-buds-3",
     "platform": "reddit",
@@ -137,5 +147,160 @@
     "author_hash": "owner_op_1",
     "url": "https://reddit.com/r/IndiaTech/comments/op1",
     "raw_text": "After 7 months, left bud battery draining fast within 2 hours while right bud is fine. Sound quality and sliding volume control remain great."
+  },
+  {
+    "id": "rd-op-2",
+    "product_id": "oneplus-buds-3",
+    "platform": "reddit",
+    "external_id": "rd_op_2",
+    "author_hash": "owner_op_2",
+    "url": "https://reddit.com/r/GadgetsIndia/comments/op2",
+    "raw_text": "Using for 6 months: sound clarity and ANC are solid, mic quality on calls is surprisingly good even in light traffic."
+  },
+  {
+    "id": "rd-op-3",
+    "product_id": "oneplus-buds-3",
+    "platform": "reddit",
+    "external_id": "rd_op_3",
+    "author_hash": "owner_op_3",
+    "url": "https://reddit.com/r/IndiaTech/comments/op3",
+    "raw_text": "2 months in: comfort is great for gym and calls are clear, though case scratches easily."
+  },
+  {
+    "id": "rd-op-4",
+    "product_id": "oneplus-buds-3",
+    "platform": "reddit",
+    "external_id": "rd_op_4",
+    "author_hash": "owner_op_4",
+    "url": "https://reddit.com/r/IndiaTech/comments/op4",
+    "raw_text": "9 months update: audio tuning is crisp and mic quality is reliable, but battery backup dropped noticeably after firmware update."
+  },
+  {
+    "id": "rd-op-5",
+    "product_id": "oneplus-buds-3",
+    "platform": "reddit",
+    "external_id": "rd_op_5",
+    "author_hash": "owner_op_5",
+    "url": "https://reddit.com/r/GadgetsIndia/comments/op5",
+    "raw_text": "4 months usage: sound is badiya and comfort is good, ANC blocks office chatter nicely."
+  },
+  {
+    "id": "rd-op-6",
+    "product_id": "oneplus-buds-3",
+    "platform": "reddit",
+    "external_id": "rd_op_6",
+    "author_hash": "owner_op_6",
+    "url": "https://reddit.com/r/IndiaTech/comments/op6",
+    "raw_text": "Using for 8 months: sound quality is great, mic calls are decent, battery drain on right bud is an issue."
+  },
+  {
+    "id": "rd-op-7",
+    "product_id": "oneplus-buds-3",
+    "platform": "reddit",
+    "external_id": "rd_op_7",
+    "author_hash": "owner_op_7",
+    "url": "https://reddit.com/r/IndiaTech/comments/op7",
+    "raw_text": "10 months review: great sound and ANC, comfortable ear tips, service center replaced my left bud smoothly under warranty."
+  },
+  {
+    "id": "rd-op-8",
+    "product_id": "oneplus-buds-3",
+    "platform": "reddit",
+    "external_id": "rd_op_8",
+    "author_hash": "owner_op_8",
+    "url": "https://reddit.com/r/GadgetsIndia/comments/op8",
+    "raw_text": "3 months in: audio clarity and call quality are paisa vasool at Rs 4500 bank discount."
+  },
+  {
+    "id": "yt-cmf-1",
+    "product_id": "cmf-buds-pro-2",
+    "platform": "youtube",
+    "external_id": "yt_cmf_1",
+    "author_hash": "creator_cmf_1",
+    "url": "https://youtube.com/watch?v=cmf1",
+    "raw_text": "Launch review: Customizable smart dial and 50dB hybrid ANC make CMF Buds Pro 2 unbeatable value.",
+    "description": "Buy link amzn.to/cmf1"
+  },
+  {
+    "id": "yt-cmf-2",
+    "product_id": "cmf-buds-pro-2",
+    "platform": "youtube",
+    "external_id": "yt_cmf_2",
+    "author_hash": "creator_cmf_2",
+    "url": "https://youtube.com/watch?v=cmf2",
+    "raw_text": "Day 1 unboxing: Customizable smart dial and dual driver acoustics give massive bass and 50dB hybrid ANC.",
+    "description": "Review unit provided"
+  },
+  {
+    "id": "rd-cmf-1",
+    "product_id": "cmf-buds-pro-2",
+    "platform": "reddit",
+    "external_id": "rd_cmf_1",
+    "author_hash": "owner_cmf_1",
+    "url": "https://reddit.com/r/IndiaTech/comments/cmf1",
+    "raw_text": "After 6 months, battery drain is terrible—barely 2.5 hours with ANC on and bass overpowers vocals."
+  },
+  {
+    "id": "rd-cmf-2",
+    "product_id": "cmf-buds-pro-2",
+    "platform": "reddit",
+    "external_id": "rd_cmf_2",
+    "author_hash": "owner_cmf_2",
+    "url": "https://reddit.com/r/GadgetsIndia/comments/cmf2",
+    "raw_text": "Using for 5 months: comfort is good and ANC works fine, but smart dial stopped working after light sweat."
+  },
+  {
+    "id": "rd-cmf-3",
+    "product_id": "cmf-buds-pro-2",
+    "platform": "reddit",
+    "external_id": "rd_cmf_3",
+    "author_hash": "owner_cmf_3",
+    "url": "https://reddit.com/r/IndiaTech/comments/cmf3",
+    "raw_text": "7 months update: sound bass is heavy, mic in traffic is poor, and service center took 3 weeks for replacement."
+  },
+  {
+    "id": "rd-cmf-4",
+    "product_id": "cmf-buds-pro-2",
+    "platform": "reddit",
+    "external_id": "rd_cmf_4",
+    "author_hash": "owner_cmf_4",
+    "url": "https://reddit.com/r/IndiaTech/comments/cmf4",
+    "raw_text": "1 month in: sound is good for hip-hop and ANC is decent for Rs 3999."
+  },
+  {
+    "id": "rd-cmf-5",
+    "product_id": "cmf-buds-pro-2",
+    "platform": "reddit",
+    "external_id": "rd_cmf_5",
+    "author_hash": "owner_cmf_5",
+    "url": "https://reddit.com/r/GadgetsIndia/comments/cmf5",
+    "raw_text": "8 months usage: left bud battery degraded severely and sound balance feels muddy."
+  },
+  {
+    "id": "rd-cmf-6",
+    "product_id": "cmf-buds-pro-2",
+    "platform": "reddit",
+    "external_id": "rd_cmf_6",
+    "author_hash": "owner_cmf_6",
+    "url": "https://reddit.com/r/IndiaTech/comments/cmf6",
+    "raw_text": "6 months review: ANC is solid for metro, comfort is decent, mic quality outdoors is bad."
+  },
+  {
+    "id": "rd-cmf-7",
+    "product_id": "cmf-buds-pro-2",
+    "platform": "reddit",
+    "external_id": "rd_cmf_7",
+    "author_hash": "owner_cmf_7",
+    "url": "https://reddit.com/r/IndiaTech/comments/cmf7",
+    "raw_text": "9 months in: build quality of matte case peels off quickly and battery backup is poor."
+  },
+  {
+    "id": "rd-cmf-8",
+    "product_id": "cmf-buds-pro-2",
+    "platform": "reddit",
+    "external_id": "rd_cmf_8",
+    "author_hash": "owner_cmf_8",
+    "url": "https://reddit.com/r/GadgetsIndia/comments/cmf8",
+    "raw_text": "3 months update: sound and ANC are good for price, though mic drops in wind."
   }
 ]

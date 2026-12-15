@@ -28,3 +28,28 @@ jobs:
 
       - name: Run unit & grounding tests
         run: python -m unittest discover -s tests -v
+
+      - name: Run benchmark evaluation
+        run: python -m pipeline.eval.run_eval
+
+  frontend-build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Production build check
+        run: npm run build

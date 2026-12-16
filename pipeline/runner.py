@@ -1,4 +1,4 @@
-"""End-to-end deterministic report pipeline runner."""
+"""End-to-end deterministic report pipeline runner across all tech categories."""
 
 from dataclasses import asdict
 from typing import Any
@@ -72,13 +72,16 @@ def process_raw_sources(raw_items: list[dict[str, Any]]) -> list[SourceRecord]:
     return records
 
 
-def extract_product_mentions(raw_sources: list[dict[str, Any]]) -> tuple[list[SourceRecord], list[AspectMention]]:
-    """Process sources and extract independent aspect mentions."""
+def extract_product_mentions(
+    raw_sources: list[dict[str, Any]],
+    category: str | None = None,
+) -> tuple[list[SourceRecord], list[AspectMention]]:
+    """Process sources and extract independent category-aware aspect mentions."""
     sources = process_raw_sources(raw_sources)
     independent_sources = [s for s in sources if s.duplicate_cluster_id is None]
     mentions: list[AspectMention] = []
     for src in independent_sources:
-        mentions.extend(extract_aspect_mentions(src))
+        mentions.extend(extract_aspect_mentions(src, category=category))
     return independent_sources, mentions
 
 
@@ -88,11 +91,12 @@ def extract_catalog_observations(
     """Extract raw aspect observations across the catalog for supervised training."""
     observations: list[dict[str, Any]] = []
     for product, raw_sources in products_with_sources:
-        _, mentions = extract_product_mentions(raw_sources)
+        cat = product.get("category")
+        _, mentions = extract_product_mentions(raw_sources, category=cat)
         observations.append(
             {
                 "product": product,
-                "raw_aspect_stats": extract_raw_aspect_stats(mentions),
+                "raw_aspect_stats": extract_raw_aspect_stats(mentions, category=cat),
             }
         )
     return observations
@@ -106,7 +110,8 @@ def build_product_metrics(
     predictor: SupervisedAspectPredictor | None = None,
 ) -> dict[str, Any]:
     """Run the complete deterministic pipeline for a single product."""
-    independent_sources, mentions = extract_product_mentions(raw_sources)
+    category = product.get("category")
+    independent_sources, mentions = extract_product_mentions(raw_sources, category=category)
 
     creator_sources = [s for s in independent_sources if s.platform == "youtube"]
     talking_points = detect_repeated_talking_points(
@@ -128,7 +133,11 @@ def build_product_metrics(
         predictor=predictor,
         product=product,
     )
-    dealbreakers = rank_silent_dealbreakers(mentions, user_priorities=user_priorities)
+    dealbreakers = rank_silent_dealbreakers(
+        mentions,
+        user_priorities=user_priorities,
+        category=category,
+    )
     suitability = compute_personalized_suitability(
         aspects, user_priorities or PERSONA_PRESETS["balanced"]
     )

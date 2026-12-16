@@ -4,6 +4,9 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   ASPECT_LABELS,
+  Category,
+  CATEGORY_ASPECTS,
+  CATEGORY_LABELS,
   fetchRecommendations,
   PresetKey,
   PRIORITY_LABELS,
@@ -22,15 +25,7 @@ interface RankedItem {
 }
 
 const PRESET_PRIORITIES: Record<PresetKey, Record<string, PriorityLevel>> = {
-  balanced: {
-    sound_quality: "medium",
-    anc: "medium",
-    comfort: "medium",
-    battery_longevity: "medium",
-    mic_quality: "medium",
-    build_durability: "medium",
-    after_sales_service: "medium",
-  },
+  balanced: Object.fromEntries(Object.keys(ASPECT_LABELS).map((k) => [k, "medium"])),
   music_lover: {
     sound_quality: "essential",
     anc: "high",
@@ -39,6 +34,13 @@ const PRESET_PRIORITIES: Record<PresetKey, Record<string, PriorityLevel>> = {
     mic_quality: "low",
     build_durability: "medium",
     after_sales_service: "low",
+    display_quality: "medium",
+    camera_quality: "low",
+    performance_thermals: "medium",
+    software_updates: "medium",
+    keyboard_trackpad: "low",
+    health_accuracy: "low",
+    stylus_accessories: "low",
   },
   office_calls: {
     sound_quality: "medium",
@@ -48,6 +50,13 @@ const PRESET_PRIORITIES: Record<PresetKey, Record<string, PriorityLevel>> = {
     mic_quality: "essential",
     build_durability: "medium",
     after_sales_service: "medium",
+    display_quality: "high",
+    camera_quality: "medium",
+    performance_thermals: "high",
+    software_updates: "high",
+    keyboard_trackpad: "essential",
+    health_accuracy: "medium",
+    stylus_accessories: "medium",
   },
   traveller: {
     sound_quality: "medium",
@@ -57,33 +66,87 @@ const PRESET_PRIORITIES: Record<PresetKey, Record<string, PriorityLevel>> = {
     mic_quality: "medium",
     build_durability: "high",
     after_sales_service: "medium",
+    display_quality: "medium",
+    camera_quality: "high",
+    performance_thermals: "medium",
+    software_updates: "medium",
+    keyboard_trackpad: "medium",
+    health_accuracy: "essential",
+    stylus_accessories: "low",
   },
+  creator_power: {
+    sound_quality: "high",
+    anc: "high",
+    comfort: "medium",
+    battery_longevity: "high",
+    mic_quality: "high",
+    build_durability: "high",
+    after_sales_service: "high",
+    display_quality: "essential",
+    camera_quality: "essential",
+    performance_thermals: "essential",
+    software_updates: "high",
+    keyboard_trackpad: "high",
+    health_accuracy: "medium",
+    stylus_accessories: "essential",
+  },
+};
+
+const CATEGORY_MAX_PRICE: Record<"all" | Category, number> = {
+  all: 150000,
+  earbuds: 12000,
+  headphones: 30000,
+  smartphones: 80000,
+  laptops: 150000,
+  smartwatches: 35000,
+  tablets: 45000,
 };
 
 const LEVELS: PriorityLevel[] = ["low", "medium", "high", "essential"];
 
 export default function FinderPage() {
+  const [category, setCategory] = useState<"all" | Category>("smartphones");
   const [preset, setPreset] = useState<PresetKey>("balanced");
   const [priorities, setPriorities] = useState<Record<string, PriorityLevel>>(
     PRESET_PRIORITIES.balanced
   );
-  const [maxBudget, setMaxBudget] = useState<number>(15000);
+  const [maxBudget, setMaxBudget] = useState<number>(80000);
   const [results, setResults] = useState<RankedItem[]>([]);
+
+  function selectCategory(nextCat: "all" | Category) {
+    setCategory(nextCat);
+    setMaxBudget(CATEGORY_MAX_PRICE[nextCat]);
+  }
 
   function selectPreset(nextPreset: PresetKey) {
     setPreset(nextPreset);
     setPriorities({ ...PRESET_PRIORITIES[nextPreset] });
   }
 
+  const sliderCap = CATEGORY_MAX_PRICE[category];
+  const visibleAspects =
+    category === "all"
+      ? [
+          "display_quality",
+          "performance_thermals",
+          "battery_longevity",
+          "sound_quality",
+          "camera_quality",
+          "build_durability",
+          "after_sales_service",
+        ]
+      : CATEGORY_ASPECTS[category];
+
   useEffect(() => {
     fetchRecommendations({
       preset,
       priorities,
-      maxPriceInr: maxBudget < 15000 ? maxBudget : undefined,
+      category,
+      maxPriceInr: maxBudget < sliderCap ? maxBudget : undefined,
     })
       .then(setResults)
       .catch(() => {});
-  }, [preset, priorities, maxBudget]);
+  }, [category, preset, priorities, maxBudget, sliderCap]);
 
   return (
     <div className="space-y-10">
@@ -94,23 +157,43 @@ export default function FinderPage() {
             Find your best fit
           </h1>
           <p className="text-sm text-light-on-surface-variant">
-            Pick a lifestyle profile or tap what matters most—rankings update quietly using owner reviews and AI forecasts.
+            Choose a category and tap what matters most—rankings update quietly using owner reviews and AI forecasts.
           </p>
         </div>
 
-        <div className="mt-6 flex flex-wrap items-center gap-2.5">
+        {/* Category Selector */}
+        <div className="mt-5 flex flex-wrap gap-2 border-b border-light-outline-variant/60 pb-5">
+          {(["all", "smartphones", "laptops", "earbuds", "headphones", "smartwatches", "tablets"] as const).map(
+            (cat) => (
+              <button
+                key={cat}
+                onClick={() => selectCategory(cat)}
+                className={`rounded-[6px] px-3.5 py-1.5 text-xs transition duration-[140ms] ${
+                  category === cat
+                    ? "bg-light-primary font-bold text-white"
+                    : "border border-light-outline-variant bg-light-surface text-light-on-surface-variant hover:bg-light-surface-container"
+                }`}
+              >
+                {cat === "all" ? "All categories" : CATEGORY_LABELS[cat]}
+              </button>
+            )
+          )}
+        </div>
+
+        <div className="mt-5 flex flex-wrap items-center gap-2.5">
           {(
             [
               ["balanced", "Everyday user"],
-              ["music_lover", "Music lover"],
+              ["creator_power", "Creator & power"],
               ["office_calls", "Office & calls"],
               ["traveller", "Traveller"],
+              ["music_lover", "Music lover"],
             ] as const
           ).map(([key, label]) => (
             <button
               key={key}
               onClick={() => selectPreset(key)}
-              className={`rounded-[6px] px-4 py-2 text-sm transition duration-[140ms] ${
+              className={`rounded-[6px] px-3.5 py-2 text-xs transition duration-[140ms] ${
                 preset === key
                   ? "bg-light-primary font-bold text-white"
                   : "border border-light-outline-variant bg-light-surface text-light-on-surface-variant hover:bg-light-surface-container"
@@ -122,14 +205,14 @@ export default function FinderPage() {
 
           <div className="ml-auto flex items-center gap-3 rounded-[6px] border border-light-outline-variant bg-light-surface px-4 py-2 text-xs">
             <span className="font-mono text-light-on-surface">
-              Max budget: {maxBudget >= 15000 ? "Any price" : `₹${maxBudget.toLocaleString("en-IN")}`}
+              Max budget: {maxBudget >= sliderCap ? "Any price" : `₹${maxBudget.toLocaleString("en-IN")}`}
             </span>
             <input
               type="range"
-              min={2500}
-              max={15000}
-              step={500}
-              value={maxBudget}
+              min={2000}
+              max={sliderCap}
+              step={sliderCap > 40000 ? 2500 : 500}
+              value={Math.min(maxBudget, sliderCap)}
               onChange={(e) => setMaxBudget(Number(e.target.value))}
               className="w-32 accent-light-primary"
             />
@@ -137,12 +220,14 @@ export default function FinderPage() {
         </div>
 
         <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {Object.entries(ASPECT_LABELS).map(([key, label]) => (
+          {visibleAspects.map((key) => (
             <div
               key={key}
               className="rounded-[6px] border border-light-outline-variant/70 bg-light-surface p-3.5"
             >
-              <p className="text-xs font-bold text-light-on-surface">{label}</p>
+              <p className="text-xs font-bold text-light-on-surface">
+                {ASPECT_LABELS[key] || key}
+              </p>
               <div className="mt-2.5 grid grid-cols-2 gap-1">
                 {LEVELS.map((lvl) => (
                   <button
@@ -173,8 +258,8 @@ export default function FinderPage() {
           >
             <div>
               <p className="font-mono text-xs text-stone-grey">
-                #{idx + 1} · {item.product.brand} · ₹{item.product.price_inr.toLocaleString("en-IN")} ·{" "}
-                {item.independent_sources} reviews
+                #{idx + 1} · {CATEGORY_LABELS[item.product.category]} · {item.product.brand} · ₹
+                {item.product.price_inr.toLocaleString("en-IN")} · {item.independent_sources} reviews
               </p>
               <h2 className="mt-1 font-display text-[24px] leading-snug text-light-on-surface">
                 {item.product.name}

@@ -13,7 +13,13 @@ def ingest_one(product: dict, source: str) -> int:
     if source in ("youtube", "all"):
         collected.extend(fetch_youtube_product_evidence(product["id"], product["name"]))
     if source in ("reddit", "all"):
-        collected.extend(fetch_reddit_product_evidence(product["id"], product["name"]))
+        collected.extend(
+            fetch_reddit_product_evidence(
+                product["id"],
+                product["name"],
+                category=product.get("category"),
+            )
+        )
     return upsert_sources(collected)
 
 

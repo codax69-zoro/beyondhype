@@ -1,9 +1,77 @@
-"""Canonical domain models and constants for BeyondHype."""
+"""Canonical domain models, category registry, and constants for BeyondHype."""
 
 from dataclasses import dataclass, field
-from typing import Literal
 
-ASPECTS: tuple[str, ...] = (
+CATEGORIES: tuple[str, ...] = (
+    "earbuds",
+    "headphones",
+    "smartphones",
+    "laptops",
+    "smartwatches",
+    "tablets",
+)
+
+CATEGORY_ASPECTS: dict[str, tuple[str, ...]] = {
+    "earbuds": (
+        "sound_quality",
+        "anc",
+        "comfort",
+        "battery_longevity",
+        "mic_quality",
+        "build_durability",
+        "after_sales_service",
+    ),
+    "headphones": (
+        "sound_quality",
+        "anc",
+        "comfort",
+        "battery_longevity",
+        "mic_quality",
+        "build_durability",
+        "after_sales_service",
+    ),
+    "smartphones": (
+        "display_quality",
+        "camera_quality",
+        "performance_thermals",
+        "software_updates",
+        "battery_longevity",
+        "build_durability",
+        "after_sales_service",
+    ),
+    "laptops": (
+        "display_quality",
+        "performance_thermals",
+        "keyboard_trackpad",
+        "sound_quality",
+        "battery_longevity",
+        "build_durability",
+        "after_sales_service",
+    ),
+    "smartwatches": (
+        "health_accuracy",
+        "display_quality",
+        "comfort",
+        "software_updates",
+        "battery_longevity",
+        "build_durability",
+        "after_sales_service",
+    ),
+    "tablets": (
+        "display_quality",
+        "performance_thermals",
+        "stylus_accessories",
+        "software_updates",
+        "battery_longevity",
+        "build_durability",
+        "after_sales_service",
+    ),
+}
+
+# Backwards-compatible default audio tuple
+ASPECTS: tuple[str, ...] = CATEGORY_ASPECTS["earbuds"]
+
+ALL_ASPECTS: tuple[str, ...] = (
     "sound_quality",
     "anc",
     "comfort",
@@ -11,6 +79,13 @@ ASPECTS: tuple[str, ...] = (
     "mic_quality",
     "build_durability",
     "after_sales_service",
+    "display_quality",
+    "camera_quality",
+    "performance_thermals",
+    "software_updates",
+    "keyboard_trackpad",
+    "health_accuracy",
+    "stylus_accessories",
 )
 
 EVIDENCE_TYPES: tuple[str, ...] = (
@@ -40,15 +115,12 @@ DURATION_BUCKETS: tuple[str, ...] = (
 
 MIN_ASPECT_SAMPLES = 8
 
-AspectName = Literal[
-    "sound_quality",
-    "anc",
-    "comfort",
-    "battery_longevity",
-    "mic_quality",
-    "build_durability",
-    "after_sales_service",
-]
+
+def get_aspects_for_category(category: str | None) -> tuple[str, ...]:
+    """Return the canonical 7 decision aspects for a product category."""
+    if category and category in CATEGORY_ASPECTS:
+        return CATEGORY_ASPECTS[category]
+    return ASPECTS
 
 
 @dataclass(slots=True)

@@ -18,7 +18,9 @@ CREATE TABLE IF NOT EXISTS products (
     id TEXT PRIMARY KEY,
     name TEXT NOT NULL,
     brand TEXT NOT NULL,
-    category TEXT NOT NULL CHECK (category IN ('earbuds', 'headphones')),
+    category TEXT NOT NULL CHECK (
+        category IN ('earbuds', 'headphones', 'smartphones', 'laptops', 'smartwatches', 'tablets')
+    ),
     price_inr INTEGER NOT NULL CHECK (price_inr > 0),
     launch_date TEXT,
     official_marketing_phrases TEXT NOT NULL DEFAULT '[]',
@@ -87,6 +89,20 @@ def get_connection(db_path: Path | None = None) -> Iterator[sqlite3.Connection]:
 def init_db(db_path: Path | None = None, seed: bool = True) -> None:
     """Initialize database tables and optionally seed curated products and pilot sources."""
     with get_connection(db_path) as conn:
+        row = conn.execute(
+            "SELECT sql FROM sqlite_master WHERE type='table' AND name='products'"
+        ).fetchone()
+        if row and "'smartphones'" not in (row["sql"] or ""):
+            # Upgrade legacy 2-category schema cleanly while keeping user_ownership_reports if compatible
+            conn.executescript(
+                """
+                PRAGMA foreign_keys = OFF;
+                DROP TABLE IF EXISTS product_reports_cache;
+                DROP TABLE IF EXISTS sources;
+                DROP TABLE IF EXISTS products;
+                PRAGMA foreign_keys = ON;
+                """
+            )
         conn.executescript(_SQLITE_SCHEMA)
 
     if seed:

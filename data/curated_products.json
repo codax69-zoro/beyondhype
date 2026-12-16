@@ -166,5 +166,425 @@
       "dsee sound enhancement",
       "wind noise reduction structure"
     ]
+  },
+  {
+    "id": "sony-wh-1000xm5",
+    "name": "Sony WH-1000XM5",
+    "brand": "Sony",
+    "category": "headphones",
+    "price_inr": 26990,
+    "launch_date": "2022-09-21",
+    "official_marketing_phrases": [
+      "industry leading noise cancellation",
+      "integrated processor v1",
+      "30 hours battery life",
+      "hi-res ldac wireless audio"
+    ]
+  },
+  {
+    "id": "boat-rockerz-551anc",
+    "name": "boAt Rockerz 551ANC",
+    "brand": "boAt",
+    "category": "headphones",
+    "price_inr": 2999,
+    "launch_date": "2023-05-10",
+    "official_marketing_phrases": [
+      "hybrid active noise cancellation",
+      "100 hours playback",
+      "asap fast charge",
+      "enx calling tech"
+    ]
+  },
+  {
+    "id": "nothing-phone-2a",
+    "name": "Nothing Phone (2a)",
+    "brand": "Nothing",
+    "category": "smartphones",
+    "price_inr": 23999,
+    "launch_date": "2024-03-05",
+    "official_marketing_phrases": [
+      "120hz flexible amoled display",
+      "dimensity 7200 pro flagship chip",
+      "50mp dual camera",
+      "glyph interface and nothing os"
+    ]
+  },
+  {
+    "id": "oneplus-nord-4",
+    "name": "OnePlus Nord 4",
+    "brand": "OnePlus",
+    "category": "smartphones",
+    "price_inr": 29999,
+    "launch_date": "2024-07-16",
+    "official_marketing_phrases": [
+      "metal unibody design",
+      "snapdragon 7+ gen 3 flagship chip",
+      "100w supervooc fast charging",
+      "120hz amoled aqua touch display"
+    ]
+  },
+  {
+    "id": "iqoo-neo-9-pro",
+    "name": "iQOO Neo 9 Pro",
+    "brand": "iQOO",
+    "category": "smartphones",
+    "price_inr": 35999,
+    "launch_date": "2024-02-22",
+    "official_marketing_phrases": [
+      "snapdragon 8 gen 2 flagship processor",
+      "144hz ltpo amoled display",
+      "120w flashcharge",
+      "50mp sony imx920 camera"
+    ]
+  },
+  {
+    "id": "samsung-galaxy-s23-fe",
+    "name": "Samsung Galaxy S23 FE",
+    "brand": "Samsung",
+    "category": "smartphones",
+    "price_inr": 37999,
+    "launch_date": "2023-10-04",
+    "official_marketing_phrases": [
+      "dynamic amoled 2x 120hz display",
+      "nightography pro camera",
+      "ip68 metal glass durability",
+      "galaxy ai updates"
+    ]
+  },
+  {
+    "id": "motorola-edge-50-pro",
+    "name": "Motorola Edge 50 Pro",
+    "brand": "Motorola",
+    "category": "smartphones",
+    "price_inr": 29999,
+    "launch_date": "2024-04-03",
+    "official_marketing_phrases": [
+      "144hz pantone validated poled display",
+      "125w turbopower fast charging",
+      "50mp ai camera system",
+      "ip68 vegan leather build"
+    ]
+  },
+  {
+    "id": "poco-x6-pro",
+    "name": "POCO X6 Pro",
+    "brand": "POCO",
+    "category": "smartphones",
+    "price_inr": 24999,
+    "launch_date": "2024-01-11",
+    "official_marketing_phrases": [
+      "dimensity 8300 ultra gaming processor",
+      "120hz crystalres amoled display",
+      "67w turbo charging",
+      "xiaomi hyperos"
+    ]
+  },
+  {
+    "id": "google-pixel-8a",
+    "name": "Google Pixel 8a",
+    "brand": "Google",
+    "category": "smartphones",
+    "price_inr": 44999,
+    "launch_date": "2024-05-14",
+    "official_marketing_phrases": [
+      "google tensor g3 ai chip",
+      "64mp flagship pixel camera",
+      "7 years os and security updates",
+      "120hz actua oled display"
+    ]
+  },
+  {
+    "id": "apple-iphone-15",
+    "name": "Apple iPhone 15",
+    "brand": "Apple",
+    "category": "smartphones",
+    "price_inr": 65999,
+    "launch_date": "2023-09-22",
+    "official_marketing_phrases": [
+      "super retina xdr oled display",
+      "48mp main camera",
+      "a16 bionic flagship chip",
+      "ceramic shield aluminum build"
+    ]
+  },
+  {
+    "id": "samsung-galaxy-s24",
+    "name": "Samsung Galaxy S24",
+    "brand": "Samsung",
+    "category": "smartphones",
+    "price_inr": 62999,
+    "launch_date": "2024-01-24",
+    "official_marketing_phrases": [
+      "120hz ltpo dynamic amoled display",
+      "galaxy ai live translate",
+      "7 years os upgrades",
+      "armor aluminum compact build"
+    ]
+  },
+  {
+    "id": "xiaomi-14",
+    "name": "Xiaomi 14",
+    "brand": "Xiaomi",
+    "category": "smartphones",
+    "price_inr": 59999,
+    "launch_date": "2024-03-07",
+    "official_marketing_phrases": [
+      "leica summilux flagship camera",
+      "snapdragon 8 gen 3 processor",
+      "120hz ltpo amoled display",
+      "90w hypercharge"
+    ]
+  },
+  {
+    "id": "apple-macbook-air-m2",
+    "name": "Apple MacBook Air M2",
+    "brand": "Apple",
+    "category": "laptops",
+    "price_inr": 84900,
+    "launch_date": "2022-07-15",
+    "official_marketing_phrases": [
+      "apple m2 silicon chip",
+      "fanless silent aluminum build",
+      "18 hours battery life",
+      "liquid retina ips display"
+    ]
+  },
+  {
+    "id": "apple-macbook-air-m3",
+    "name": "Apple MacBook Air M3",
+    "brand": "Apple",
+    "category": "laptops",
+    "price_inr": 104900,
+    "launch_date": "2024-03-08",
+    "official_marketing_phrases": [
+      "apple m3 flagship chip",
+      "18 hours battery life",
+      "anodized aluminum unibody build",
+      "dual external display support"
+    ]
+  },
+  {
+    "id": "lenovo-ideapad-slim-5",
+    "name": "Lenovo IdeaPad Slim 5",
+    "brand": "Lenovo",
+    "category": "laptops",
+    "price_inr": 59990,
+    "launch_date": "2024-02-15",
+    "official_marketing_phrases": [
+      "16 inch wuxga ips display",
+      "amd ryzen 7 processor",
+      "metal chassis military grade build",
+      "rapid charge boost"
+    ]
+  },
+  {
+    "id": "asus-zenbook-14-oled",
+    "name": "ASUS Zenbook 14 OLED",
+    "brand": "ASUS",
+    "category": "laptops",
+    "price_inr": 94990,
+    "launch_date": "2024-01-30",
+    "official_marketing_phrases": [
+      "120hz 3k lumina oled display",
+      "intel core ultra 7 processor",
+      "75wh all day battery life",
+      "ultralight all metal build"
+    ]
+  },
+  {
+    "id": "hp-victus-16",
+    "name": "HP Victus 16",
+    "brand": "HP",
+    "category": "laptops",
+    "price_inr": 72990,
+    "launch_date": "2023-08-15",
+    "official_marketing_phrases": [
+      "rtx 4050 dedicated gpu",
+      "144hz fhd ips gaming display",
+      "omen tempest cooling thermals",
+      "amd ryzen 7 gaming processor"
+    ]
+  },
+  {
+    "id": "lenovo-loq-15",
+    "name": "Lenovo LOQ 15",
+    "brand": "Lenovo",
+    "category": "laptops",
+    "price_inr": 74990,
+    "launch_date": "2024-03-10",
+    "official_marketing_phrases": [
+      "rtx 4050 dedicated graphics gpu",
+      "144hz 100% srgb display",
+      "hyperchamber thermal design",
+      "lenovo true-strike keyboard"
+    ]
+  },
+  {
+    "id": "acer-nitro-v",
+    "name": "Acer Nitro V 15",
+    "brand": "Acer",
+    "category": "laptops",
+    "price_inr": 68990,
+    "launch_date": "2023-11-12",
+    "official_marketing_phrases": [
+      "rtx 4050 dedicated gaming gpu",
+      "144hz ips display",
+      "dual fan cooling",
+      "intel core i5 13th gen"
+    ]
+  },
+  {
+    "id": "dell-inspiron-14",
+    "name": "Dell Inspiron 14",
+    "brand": "Dell",
+    "category": "laptops",
+    "price_inr": 56990,
+    "launch_date": "2024-01-18",
+    "official_marketing_phrases": [
+      "14 inch fhd+ comfortview display",
+      "intel core 5 processor",
+      "expresscharge battery",
+      "spacious backlit keyboard"
+    ]
+  },
+  {
+    "id": "asus-vivobook-16x",
+    "name": "ASUS Vivobook 16X",
+    "brand": "ASUS",
+    "category": "laptops",
+    "price_inr": 64990,
+    "launch_date": "2023-09-05",
+    "official_marketing_phrases": [
+      "16 inch 120hz display",
+      "rtx 3050 dedicated creator gpu",
+      "asus ergosense keyboard",
+      "icecool thermal technology"
+    ]
+  },
+  {
+    "id": "lenovo-thinkpad-e14",
+    "name": "Lenovo ThinkPad E14",
+    "brand": "Lenovo",
+    "category": "laptops",
+    "price_inr": 66990,
+    "launch_date": "2024-02-01",
+    "official_marketing_phrases": [
+      "legendary thinkpad spill-resistant keyboard",
+      "aluminum mil-spec durable build",
+      "intel core ultra 5 processor",
+      "rapid charge 57wh battery"
+    ]
+  },
+  {
+    "id": "samsung-galaxy-watch-6",
+    "name": "Samsung Galaxy Watch 6",
+    "brand": "Samsung",
+    "category": "smartwatches",
+    "price_inr": 21999,
+    "launch_date": "2023-08-11",
+    "official_marketing_phrases": [
+      "sapphire crystal super amoled display",
+      "bioactive health sensor",
+      "wearos powered by samsung",
+      "fast wireless charging"
+    ]
+  },
+  {
+    "id": "amazfit-gtr-4",
+    "name": "Amazfit GTR 4",
+    "brand": "Amazfit",
+    "category": "smartwatches",
+    "price_inr": 14999,
+    "launch_date": "2022-09-20",
+    "official_marketing_phrases": [
+      "14 days battery life",
+      "dual-band circular gps accuracy",
+      "hd amoled display",
+      "biotracker 4.0 health sensor"
+    ]
+  },
+  {
+    "id": "apple-watch-se-2",
+    "name": "Apple Watch SE (2nd Gen)",
+    "brand": "Apple",
+    "category": "smartwatches",
+    "price_inr": 25900,
+    "launch_date": "2022-09-16",
+    "official_marketing_phrases": [
+      "retina oled display",
+      "precision heart rate and crash detection",
+      "watchos smooth updates",
+      "swimproof comfort fit"
+    ]
+  },
+  {
+    "id": "noise-colorfit-pro-5-max",
+    "name": "Noise ColorFit Pro 5 Max",
+    "brand": "Noise",
+    "category": "smartwatches",
+    "price_inr": 4499,
+    "launch_date": "2023-11-22",
+    "official_marketing_phrases": [
+      "1.96 inch amoled display",
+      "7 days battery life",
+      "vo2 max health tracking",
+      "bluetooth calling"
+    ]
+  },
+  {
+    "id": "xiaomi-pad-6",
+    "name": "Xiaomi Pad 6",
+    "brand": "Xiaomi",
+    "category": "tablets",
+    "price_inr": 26999,
+    "launch_date": "2023-06-21",
+    "official_marketing_phrases": [
+      "144hz 2.8k dolby vision display",
+      "snapdragon 870 processor",
+      "xiaomi smart pen 2nd gen stylus",
+      "8840mah all day battery"
+    ]
+  },
+  {
+    "id": "apple-ipad-10th-gen",
+    "name": "Apple iPad (10th Gen)",
+    "brand": "Apple",
+    "category": "tablets",
+    "price_inr": 34900,
+    "launch_date": "2022-10-26",
+    "official_marketing_phrases": [
+      "10.9 inch liquid retina display",
+      "a14 bionic chip",
+      "ipados long term updates",
+      "apple pencil stylus support"
+    ]
+  },
+  {
+    "id": "samsung-galaxy-tab-s9-fe",
+    "name": "Samsung Galaxy Tab S9 FE",
+    "brand": "Samsung",
+    "category": "tablets",
+    "price_inr": 32999,
+    "launch_date": "2023-10-10",
+    "official_marketing_phrases": [
+      "in-box s pen stylus",
+      "90hz ips display",
+      "ip68 metal durability",
+      "samsung dex and 4 os updates"
+    ]
+  },
+  {
+    "id": "oneplus-pad-go",
+    "name": "OnePlus Pad Go",
+    "brand": "OnePlus",
+    "category": "tablets",
+    "price_inr": 19999,
+    "launch_date": "2023-10-12",
+    "official_marketing_phrases": [
+      "2.4k readfit 90hz display",
+      "8000mah battery with 33w supervooc",
+      "quad dolby atmos speakers",
+      "oxygenos cellular data sharing"
+    ]
   }
 ]

@@ -1,4 +1,4 @@
-"""Permitted Reddit OAuth API client for BeyondHype."""
+"""Permitted Reddit OAuth API client across multiple tech categories."""
 
 import hashlib
 import os
@@ -8,12 +8,16 @@ import httpx
 
 REDDIT_TOKEN_URL = "https://www.reddit.com/api/v1/access_token"
 REDDIT_OAUTH_BASE = "https://oauth.reddit.com"
-DEFAULT_SUBREDDITS: tuple[str, ...] = (
-    "IndiaTech",
-    "GadgetsIndia",
-    "IndianGaming",
-    "headphones",
-)
+
+CATEGORY_SUBREDDITS: dict[str, tuple[str, ...]] = {
+    "earbuds": ("IndiaTech", "GadgetsIndia", "headphones"),
+    "headphones": ("IndiaTech", "GadgetsIndia", "headphones"),
+    "smartphones": ("IndiaTech", "GadgetsIndia", "PickAnAndroidForMe", "Android"),
+    "laptops": ("IndianGaming", "LaptopDealsIndia", "IndiaTech", "laptops"),
+    "smartwatches": ("IndiaTech", "GadgetsIndia", "smartwatch"),
+    "tablets": ("IndiaTech", "GadgetsIndia", "androidtablets"),
+}
+DEFAULT_SUBREDDITS: tuple[str, ...] = ("IndiaTech", "GadgetsIndia", "IndianGaming", "headphones")
 
 
 def _hash_author(raw_author: str) -> str:
@@ -23,7 +27,8 @@ def _hash_author(raw_author: str) -> str:
 def fetch_reddit_product_evidence(
     product_id: str,
     query: str,
-    subreddits: tuple[str, ...] = DEFAULT_SUBREDDITS,
+    category: str | None = None,
+    subreddits: tuple[str, ...] | None = None,
     limit_per_subreddit: int = 10,
 ) -> list[dict[str, Any]]:
     """Fetch permitted community discussions via authorized Reddit OAuth credentials."""
@@ -36,6 +41,7 @@ def fetch_reddit_product_evidence(
             "REDDIT_CLIENT_ID and REDDIT_CLIENT_SECRET are required for permitted Reddit ingestion."
         )
 
+    target_subs = subreddits or CATEGORY_SUBREDDITS.get(category or "", DEFAULT_SUBREDDITS)
     headers = {"User-Agent": user_agent}
     with httpx.Client(timeout=15.0, headers=headers) as client:
         token_resp = client.post(
@@ -51,7 +57,7 @@ def fetch_reddit_product_evidence(
             "User-Agent": user_agent,
         }
         records: list[dict[str, Any]] = []
-        for sub in subreddits:
+        for sub in target_subs:
             resp = client.get(
                 f"{REDDIT_OAUTH_BASE}/r/{sub}/search",
                 headers=auth_headers,

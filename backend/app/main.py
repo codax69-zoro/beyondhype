@@ -79,12 +79,14 @@ def compare_two_products(
 def recommend_by_priorities(
     profile: PriorityProfileRequest,
     max_price_inr: int | None = Query(default=None, gt=0),
+    category: str | None = Query(default=None),
 ) -> list[dict]:
     """Rank curated products according to personalized priority weights."""
     return recommend_products(
         preset=profile.preset,
         overrides=profile.priorities,
         max_price_inr=max_price_inr,
+        category=category,
     )
 
 

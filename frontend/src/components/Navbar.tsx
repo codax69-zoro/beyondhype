@@ -2,34 +2,29 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Activity, GitCompare, Search, Sliders, ClipboardCheck, Wand2 } from "lucide-react";
+import { ClipboardCheck, GitCompare, Search, Sliders, Wand2 } from "lucide-react";
 
 const NAV_ITEMS = [
   { href: "/", label: "Explore", icon: Search },
-  { href: "/finder", label: "Find Best Fit", icon: Sliders },
+  { href: "/finder", label: "Find best fit", icon: Sliders },
   { href: "/compare", label: "Compare", icon: GitCompare },
-  { href: "/predict", label: "Predict New", icon: Wand2 },
-  { href: "/ownership", label: "Share Review", icon: ClipboardCheck },
+  { href: "/predict", label: "Predict new", icon: Wand2 },
+  { href: "/ownership", label: "Share review", icon: ClipboardCheck },
 ];
 
 export function Navbar() {
   const pathname = usePathname();
 
   return (
-    <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
-        <Link href="/" className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-slate-900 text-white">
-            <Activity className="h-5 w-5" />
-          </div>
-          <div>
-            <span className="text-lg font-bold tracking-tight text-slate-900">
-              BeyondHype
-            </span>
-            <p className="hidden text-[11px] text-slate-500 sm:block">
-              Real buyer reviews · Beyond launch hype
-            </p>
-          </div>
+    <header className="sticky top-0 z-30 border-b border-light-outline-variant bg-light-surface/95 backdrop-blur-sm">
+      <div className="mx-auto flex max-w-[1140px] items-center justify-between px-5 py-3.5 sm:px-8">
+        <Link href="/" className="group flex items-baseline gap-3">
+          <span className="font-display text-[26px] leading-none tracking-[-0.02em] text-light-on-surface">
+            BeyondHype
+          </span>
+          <span className="hidden font-mono text-[11px] text-stone-grey sm:inline">
+            Audio Research Journal
+          </span>
         </Link>
 
         <nav className="flex items-center gap-1 sm:gap-1.5">
@@ -43,13 +38,13 @@ export function Navbar() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm font-medium transition sm:px-3 ${
+                className={`flex items-center gap-1.5 rounded-[6px] px-2.5 py-1.5 text-sm transition duration-[140ms] ease-out sm:px-3 ${
                   active
-                    ? "bg-slate-900 text-white"
-                    : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                    ? "bg-light-primary text-white"
+                    : "text-light-on-surface-variant hover:bg-light-surface-low hover:text-light-on-surface"
                 }`}
               >
-                <Icon className="h-4 w-4" />
+                <Icon className="h-3.5 w-3.5" />
                 <span className="hidden md:inline">{item.label}</span>
               </Link>
             );

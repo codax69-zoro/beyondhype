@@ -2,7 +2,7 @@
 
 import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { GitCompare, Sparkles } from "lucide-react";
+import { Sparkles } from "lucide-react";
 import {
   ASPECT_LABELS,
   fetchComparison,
@@ -37,20 +37,21 @@ function CompareContent() {
   }, [productA, productB, preset]);
 
   return (
-    <div className="space-y-6">
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-        <h1 className="flex items-center gap-2 text-2xl font-bold text-slate-900">
-          <GitCompare className="h-6 w-6" /> Compare Two Products
+    <div className="space-y-8">
+      <section className="rounded-[8px] border border-light-outline-variant bg-light-surface-low p-6 sm:p-8">
+        <p className="font-mono text-xs text-sage-accent">Side-by-side ledger</p>
+        <h1 className="mt-1 font-display text-[34px] leading-tight tracking-[-0.02em] text-light-on-surface sm:text-[42px]">
+          Compare two products
         </h1>
-        <p className="mt-1 text-sm text-slate-600">
-          See price, real-world score changes, and feature-by-feature ratings side by side.
+        <p className="mt-1 text-sm text-light-on-surface-variant">
+          Examine price, months-later reliability, and every feature score in parallel.
         </p>
 
-        <div className="mt-5 grid gap-3 sm:grid-cols-3">
+        <div className="mt-6 grid gap-3 sm:grid-cols-3">
           <select
             value={productA}
             onChange={(e) => setProductA(e.target.value)}
-            className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+            className="rounded-[6px] border border-light-outline-variant bg-light-surface-lowest px-3 py-2 text-sm text-light-on-surface"
           >
             {products.map((p) => (
               <option key={p.id} value={p.id}>
@@ -61,7 +62,7 @@ function CompareContent() {
           <select
             value={productB}
             onChange={(e) => setProductB(e.target.value)}
-            className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+            className="rounded-[6px] border border-light-outline-variant bg-light-surface-lowest px-3 py-2 text-sm text-light-on-surface"
           >
             {products.map((p) => (
               <option key={p.id} value={p.id}>
@@ -72,57 +73,61 @@ function CompareContent() {
           <select
             value={preset}
             onChange={(e) => setPreset(e.target.value as PresetKey)}
-            className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+            className="rounded-[6px] border border-light-outline-variant bg-light-surface-lowest px-3 py-2 text-sm text-light-on-surface"
           >
-            <option value="balanced">Everyday User</option>
-            <option value="music_lover">Music Lover</option>
-            <option value="office_calls">Office &amp; Calls</option>
+            <option value="balanced">Everyday user</option>
+            <option value="music_lover">Music lover</option>
+            <option value="office_calls">Office &amp; calls</option>
             <option value="traveller">Traveller</option>
           </select>
         </div>
-      </div>
+      </section>
 
       {result && (
-        <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+        <div className="overflow-hidden rounded-[8px] border border-light-outline-variant bg-light-surface-lowest">
           <table className="w-full text-left text-sm">
-            <thead className="border-b border-slate-200 bg-slate-50 text-xs uppercase text-slate-500">
+            <thead className="border-b border-light-outline-variant bg-light-surface-low font-mono text-xs text-stone-grey">
               <tr>
-                <th className="px-4 py-3">Feature</th>
-                <th className="px-4 py-3">{result.product_a.metrics.product.name}</th>
-                <th className="px-4 py-3">{result.product_b.metrics.product.name}</th>
+                <th className="px-5 py-3.5 font-normal">Feature</th>
+                <th className="px-5 py-3.5 font-bold text-light-on-surface">
+                  {result.product_a.metrics.product.name}
+                </th>
+                <th className="px-5 py-3.5 font-bold text-light-on-surface">
+                  {result.product_b.metrics.product.name}
+                </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-light-outline-variant/60">
               <tr>
-                <td className="px-4 py-3 font-medium text-slate-700">Price</td>
-                <td className="px-4 py-3 tabular-nums">
+                <td className="px-5 py-3.5 text-light-on-surface-variant">Price</td>
+                <td className="px-5 py-3.5 font-mono tabular-nums">
                   ₹{result.product_a.metrics.product.price_inr.toLocaleString("en-IN")}
                 </td>
-                <td className="px-4 py-3 tabular-nums">
+                <td className="px-5 py-3.5 font-mono tabular-nums">
                   ₹{result.product_b.metrics.product.price_inr.toLocaleString("en-IN")}
                 </td>
               </tr>
-              <tr>
-                <td className="px-4 py-3 font-medium text-slate-700">Your Match Score</td>
-                <td className="px-4 py-3 font-bold tabular-nums">
-                  {result.product_a.metrics.suitability.suitability_score}/100 ·{" "}
-                  <span className="font-normal text-slate-500">
-                    {result.product_a.metrics.suitability.verdict}
+              <tr className="bg-light-surface-low/50">
+                <td className="px-5 py-3.5 font-bold text-light-on-surface">Your match score</td>
+                <td className="px-5 py-3.5 font-mono font-medium tabular-nums text-light-primary">
+                  {result.product_a.metrics.suitability.suitability_score}/100{" "}
+                  <span className="font-body text-xs text-stone-grey">
+                    · {result.product_a.metrics.suitability.verdict}
                   </span>
                 </td>
-                <td className="px-4 py-3 font-bold tabular-nums">
-                  {result.product_b.metrics.suitability.suitability_score}/100 ·{" "}
-                  <span className="font-normal text-slate-500">
-                    {result.product_b.metrics.suitability.verdict}
+                <td className="px-5 py-3.5 font-mono font-medium tabular-nums text-light-primary">
+                  {result.product_b.metrics.suitability.suitability_score}/100{" "}
+                  <span className="font-body text-xs text-stone-grey">
+                    · {result.product_b.metrics.suitability.verdict}
                   </span>
                 </td>
               </tr>
               <tr>
-                <td className="px-4 py-3 font-medium text-slate-700">Hype vs. Reality Gap</td>
-                <td className="px-4 py-3 tabular-nums">
+                <td className="px-5 py-3.5 text-light-on-surface-variant">Hype vs. reality gap</td>
+                <td className="px-5 py-3.5 font-mono tabular-nums">
                   {result.product_a.metrics.divergence.divergence_pts}%
                 </td>
-                <td className="px-4 py-3 tabular-nums">
+                <td className="px-5 py-3.5 font-mono tabular-nums">
                   {result.product_b.metrics.divergence.divergence_pts}%
                 </td>
               </tr>
@@ -133,17 +138,17 @@ function CompareContent() {
                 const bWin = (b?.score ?? 0) > (a?.score ?? 0);
                 return (
                   <tr key={key}>
-                    <td className="px-4 py-3 font-medium text-slate-700">{label}</td>
-                    <td className={`px-4 py-3 tabular-nums ${aWin ? "font-bold text-emerald-700" : ""}`}>
+                    <td className="px-5 py-3.5 text-light-on-surface-variant">{label}</td>
+                    <td className={`px-5 py-3.5 font-mono tabular-nums ${aWin ? "font-medium text-light-primary" : ""}`}>
                       {a?.score ?? 0}%{" "}
-                      <span className="ml-1 inline-flex items-center gap-0.5 text-[11px] font-normal text-slate-500">
+                      <span className="ml-1.5 inline-flex items-center gap-0.5 font-body text-[11px] text-stone-grey">
                         {a?.evidence_tier !== "verified_owners" && <Sparkles className="h-3 w-3" />}
                         {a?.badge_label}
                       </span>
                     </td>
-                    <td className={`px-4 py-3 tabular-nums ${bWin ? "font-bold text-emerald-700" : ""}`}>
+                    <td className={`px-5 py-3.5 font-mono tabular-nums ${bWin ? "font-medium text-light-primary" : ""}`}>
                       {b?.score ?? 0}%{" "}
-                      <span className="ml-1 inline-flex items-center gap-0.5 text-[11px] font-normal text-slate-500">
+                      <span className="ml-1.5 inline-flex items-center gap-0.5 font-body text-[11px] text-stone-grey">
                         {b?.evidence_tier !== "verified_owners" && <Sparkles className="h-3 w-3" />}
                         {b?.badge_label}
                       </span>
@@ -161,7 +166,7 @@ function CompareContent() {
 
 export default function ComparePage() {
   return (
-    <Suspense fallback={<div className="py-12 text-center text-sm text-slate-500">Loading comparison...</div>}>
+    <Suspense fallback={<div className="py-12 text-center font-mono text-sm text-stone-grey">Loading comparison…</div>}>
       <CompareContent />
     </Suspense>
   );

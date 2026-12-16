@@ -1,23 +1,45 @@
 export type Category = "earbuds" | "headphones";
 export type PriorityLevel = "low" | "medium" | "high" | "essential";
 export type PresetKey = "balanced" | "music_lover" | "office_calls" | "traveller";
+export type EvidenceTier = "verified_owners" | "early_estimate" | "ai_forecast" | "insufficient_data";
 
 export const ASPECT_LABELS: Record<string, string> = {
   sound_quality: "Sound Quality",
   anc: "Noise Cancellation",
   comfort: "Comfort & Fit",
-  battery_longevity: "Battery Longevity",
-  mic_quality: "Call & Mic Quality",
-  build_durability: "Build Durability",
-  after_sales_service: "After-Sales Service",
+  battery_longevity: "Battery Life",
+  mic_quality: "Mic & Call Quality",
+  build_durability: "Build Quality",
+  after_sales_service: "Customer Service",
 };
 
 export const DURATION_LABELS: Record<string, string> = {
-  launch: "Launch",
-  lt_30d: "< 30 Days",
-  "30_90d": "30–90 Days",
-  "90_180d": "90–180 Days",
-  "180d_plus": "180+ Days",
+  launch: "Day 1",
+  lt_30d: "Under 1 Month",
+  "30_90d": "1–3 Months",
+  "90_180d": "3–6 Months",
+  "180d_plus": "6+ Months",
+};
+
+export const DISCLOSURE_LABELS: Record<string, string> = {
+  declared_sponsor: "Paid Sponsorship",
+  affiliate_only: "Affiliate Link",
+  self_purchased_claim: "Bought It Myself",
+  undetermined: "Not Mentioned",
+};
+
+export const PLATFORM_LABELS: Record<string, string> = {
+  youtube: "YouTube Review",
+  youtube_comment: "YouTube Owner Comment",
+  reddit: "Reddit Owner",
+  first_party: "Community Check-In",
+};
+
+export const PRIORITY_LABELS: Record<PriorityLevel, string> = {
+  low: "Don't Care",
+  medium: "Nice to Have",
+  high: "Important",
+  essential: "Must Have",
 };
 
 export interface Product {
@@ -42,7 +64,11 @@ export interface EvidenceItem {
 
 export interface AspectInfo {
   status: "ok" | "insufficient_data";
+  evidence_tier?: EvidenceTier;
+  badge_label?: string;
   score: number | null;
+  measured_score?: number | null;
+  ml_predicted_score?: number | null;
   sample_authors: number;
   ci_95: [number, number] | null;
   evidence_ids: string[];
@@ -74,6 +100,7 @@ export interface ProductReportResponse {
     dealbreakers: Array<{
       aspect: string;
       dealbreaker_score: number;
+      severity_label?: string;
       reported_authors: number;
       sampled_authors: number;
       summary_note: string;
@@ -84,6 +111,7 @@ export interface ProductReportResponse {
       verdict: string;
       compromises: string[];
       missing_high_priority_aspects: string[];
+      forecast_aspects_used?: number;
     };
     commercial_breakdown: Record<string, number>;
     repeated_talking_points: Array<{
@@ -102,6 +130,25 @@ export interface ProductReportResponse {
     bullets: Array<{ text: string; evidence_ids: string[] }>;
   };
   priorities_used: Record<string, PriorityLevel>;
+}
+
+export interface PredictProductResponse {
+  product: Product;
+  aspects: Record<string, AspectInfo>;
+  suitability: {
+    suitability_score: number | null;
+    verdict: string;
+    compromises: string[];
+  };
+  expected_strengths: string[];
+  watch_out_areas: string[];
+  closest_existing_models: Product[];
+  cv_metrics: {
+    cv_samples: number;
+    cv_products?: number;
+    lopo_mae: number | null;
+    lopo_rmse: number | null;
+  };
 }
 
 const API_BASE =
@@ -153,6 +200,26 @@ export async function fetchRecommendations(payload: {
     }),
   });
   if (!res.ok) throw new Error("Failed to rank products");
+  return res.json();
+}
+
+export async function predictNewProduct(payload: {
+  name: string;
+  brand: string;
+  category: Category;
+  price_inr: number;
+  has_anc: boolean;
+  has_ldac: boolean;
+  has_dual_driver: boolean;
+  has_long_battery: boolean;
+  preset: PresetKey;
+}): Promise<PredictProductResponse> {
+  const res = await fetch(`${API_BASE}/predict-product`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+  if (!res.ok) throw new Error("Failed to predict product");
   return res.json();
 }
 

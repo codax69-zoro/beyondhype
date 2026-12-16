@@ -6,7 +6,11 @@ from typing import Any
 
 from sklearn.metrics import f1_score
 
-from backend.app.services.report_service import get_product_report, load_curated_products
+from backend.app.services.report_service import (
+    get_ml_cv_metrics,
+    get_product_report,
+    load_curated_products,
+)
 from pipeline.cleaning.normalizer import normalize_hinglish_text
 from pipeline.models import SourceRecord
 from pipeline.nlp.aspect_extractor import extract_aspect_mentions
@@ -107,6 +111,7 @@ def evaluate_nlp_pipeline(gold_path: Path = GOLD_PATH) -> dict[str, Any]:
         "aspect_polarity_macro_f1": round(
             float(f1_score(pol_true, pol_pred, average="macro", zero_division=0)), 4
         ),
+        "supervised_predictor_lopo_cv": get_ml_cv_metrics(),
         "grounding_and_ablation": grounding_and_ablation,
     }
 

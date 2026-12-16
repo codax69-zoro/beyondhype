@@ -1,4 +1,4 @@
-"""Deterministic statistical engine for BeyondHype."""
+"""Deterministic statistical engine with Empirical-Bayes ML blending for BeyondHype."""
 
 import math
 from collections import defaultdict
@@ -6,6 +6,7 @@ from typing import Any
 
 import numpy as np
 
+from pipeline.ml.predictor import SupervisedAspectPredictor, blend_observed_with_ml_prior
 from pipeline.models import ASPECTS, DURATION_BUCKETS, MIN_ASPECT_SAMPLES, AspectMention
 
 PRIORITY_WEIGHTS: dict[str, float] = {
@@ -154,33 +155,96 @@ def compute_lifecycle_cohorts(mentions: list[AspectMention]) -> list[dict[str, A
     return cohorts
 
 
-def compute_aspect_breakdown(
-    mentions: list[AspectMention],
-    min_samples: int = MIN_ASPECT_SAMPLES,
-) -> dict[str, dict[str, Any]]:
-    """Compute per-aspect scores enforcing the Insufficient Data guard."""
-    result: dict[str, dict[str, Any]] = {}
+def extract_raw_aspect_stats(mentions: list[AspectMention]) -> dict[str, dict[str, Any]]:
+    """Extract raw unweighted aspect scores and author counts prior to ML blending."""
+    stats: dict[str, dict[str, Any]] = {}
     for aspect in ASPECTS:
         aspect_mentions = [m for m in mentions if m.aspect == aspect]
         unique_authors = len({m.author_hash for m in aspect_mentions})
-        if unique_authors < min_samples:
-            result[aspect] = {
-                "status": "insufficient_data",
-                "score": None,
-                "sample_authors": unique_authors,
+        if not aspect_mentions:
+            stats[aspect] = {
+                "raw_score": None,
+                "sample_authors": 0,
                 "ci_95": None,
-                "evidence_ids": [m.source_id for m in aspect_mentions[:3]],
+                "evidence_ids": [],
             }
             continue
-
-        pos_pct = round(_positive_rate([m.sentiment_score for m in aspect_mentions]) * 100.0, 1)
+        raw_pct = round(_positive_rate([m.sentiment_score for m in aspect_mentions]) * 100.0, 1)
         ci_low, ci_high = author_clustered_bootstrap_ci(aspect_mentions)
-        result[aspect] = {
-            "status": "ok",
-            "score": pos_pct,
+        stats[aspect] = {
+            "raw_score": raw_pct,
             "sample_authors": unique_authors,
             "ci_95": [ci_low, ci_high],
             "evidence_ids": [m.source_id for m in aspect_mentions[:5]],
+        }
+    return stats
+
+
+def compute_aspect_breakdown(
+    mentions: list[AspectMention],
+    min_samples: int = MIN_ASPECT_SAMPLES,
+    predictor: SupervisedAspectPredictor | None = None,
+    product: dict[str, Any] | None = None,
+) -> dict[str, dict[str, Any]]:
+    """Compute per-aspect scores, blending sparse/unseen aspects with supervised ML priors."""
+    raw_stats = extract_raw_aspect_stats(mentions)
+    observed_map = {
+        a: float(s["raw_score"])
+        for a, s in raw_stats.items()
+        if s["sample_authors"] >= 2 and s["raw_score"] is not None
+    }
+
+    result: dict[str, dict[str, Any]] = {}
+    for aspect in ASPECTS:
+        s = raw_stats[aspect]
+        unique_authors = s["sample_authors"]
+        raw_score = s["raw_score"]
+
+        if predictor is not None and product is not None:
+            ml_prior = predictor.predict_aspect(product, aspect, observed_product_scores=observed_map)
+            blended = blend_observed_with_ml_prior(
+                observed_score=raw_score,
+                sample_authors=unique_authors,
+                ml_predicted_score=ml_prior,
+                verified_threshold=min_samples,
+            )
+            result[aspect] = {
+                "status": "ok",
+                "evidence_tier": blended["evidence_tier"],
+                "badge_label": blended["badge_label"],
+                "score": blended["score"],
+                "measured_score": blended["measured_score"],
+                "ml_predicted_score": blended["ml_predicted_score"],
+                "sample_authors": unique_authors,
+                "ci_95": s["ci_95"],
+                "evidence_ids": s["evidence_ids"],
+            }
+            continue
+
+        if unique_authors < min_samples:
+            result[aspect] = {
+                "status": "insufficient_data",
+                "evidence_tier": "insufficient_data",
+                "badge_label": "Not enough reviews",
+                "score": None,
+                "measured_score": raw_score,
+                "ml_predicted_score": None,
+                "sample_authors": unique_authors,
+                "ci_95": None,
+                "evidence_ids": s["evidence_ids"][:3],
+            }
+            continue
+
+        result[aspect] = {
+            "status": "ok",
+            "evidence_tier": "verified_owners",
+            "badge_label": f"Verified by {unique_authors} owners",
+            "score": raw_score,
+            "measured_score": raw_score,
+            "ml_predicted_score": None,
+            "sample_authors": unique_authors,
+            "ci_95": s["ci_95"],
+            "evidence_ids": s["evidence_ids"],
         }
     return result
 
@@ -189,10 +253,7 @@ def rank_silent_dealbreakers(
     mentions: list[AspectMention],
     user_priorities: dict[str, str] | None = None,
 ) -> list[dict[str, Any]]:
-    """Rank minority severe issues using D = F * S * R * C.
-
-    Explicitly reports observed share among sampled discussions, never product failure rate.
-    """
+    """Rank minority severe issues using D = F * S * R * C with consumer-friendly labels."""
     priorities = user_priorities or PERSONA_PRESETS["balanced"]
     severity_map = {"low": 0.25, "moderate": 0.6, "high": 1.0}
     dealbreakers: list[dict[str, Any]] = []
@@ -220,19 +281,26 @@ def rank_silent_dealbreakers(
                 ]
             )
         )
-        # Mild sample-size dampening so a single complaint doesn't dominate 20-author issues
         sample_scale = min(math.log1p(len(neg_authors)) / math.log1p(5), 1.0)
         d_score = round(freq * avg_severity * relevance * confidence * sample_scale, 4)
+
+        if avg_severity >= 0.75:
+            severity_label = "Major Issue"
+        elif avg_severity >= 0.45:
+            severity_label = "Moderate Issue"
+        else:
+            severity_label = "Minor Annoyance"
 
         dealbreakers.append(
             {
                 "aspect": aspect,
                 "dealbreaker_score": d_score,
+                "severity_label": severity_label,
                 "reported_authors": len(neg_authors),
                 "sampled_authors": len(unique_authors),
                 "summary_note": (
-                    f"Reported by {len(neg_authors)} of {len(unique_authors)} "
-                    f"sampled discussions mentioning {aspect.replace('_', ' ')}."
+                    f"Mentioned by {len(neg_authors)} of {len(unique_authors)} "
+                    f"owners who talked about {aspect.replace('_', ' ')}."
                 ),
                 "evidence_ids": [m.source_id for m in neg_mentions[:4]],
             }
@@ -251,6 +319,13 @@ def compute_personalized_suitability(
     total_weight = 0.0
     missing_essential: list[str] = []
     compromises: list[str] = []
+    forecast_count = 0
+
+    tier_confidence = {
+        "verified_owners": 1.0,
+        "early_estimate": 0.9,
+        "ai_forecast": 0.75,
+    }
 
     for aspect in ASPECTS:
         weight = PRIORITY_WEIGHTS.get(user_priorities.get(aspect, "medium"), 2.0)
@@ -260,35 +335,40 @@ def compute_personalized_suitability(
                 missing_essential.append(aspect)
             continue
 
+        tier = info.get("evidence_tier", "verified_owners")
+        if tier == "ai_forecast":
+            forecast_count += 1
+
+        eff_weight = weight * tier_confidence.get(tier, 1.0)
         score = float(info["score"])
-        weighted_sum += score * weight
-        total_weight += weight
+        weighted_sum += score * eff_weight
+        total_weight += eff_weight
         if weight >= 3.0 and score < 65.0:
             compromises.append(f"{aspect.replace('_', ' ')} ({score}%)")
 
     if total_weight == 0:
         return {
             "suitability_score": None,
-            "verdict": "Insufficient Data",
+            "verdict": "Needs More Reviews",
             "compromises": compromises,
             "missing_high_priority_aspects": missing_essential,
         }
 
-    # Apply conservative uncertainty penalty when high-priority aspects lack data
     uncertainty_penalty = len(missing_essential) * 5.0
     raw_score = (weighted_sum / total_weight) - uncertainty_penalty
     final_score = round(max(0.0, min(100.0, raw_score)), 1)
 
-    if final_score >= 80.0 and not compromises:
-        verdict = "Strong Fit"
-    elif final_score >= 65.0:
-        verdict = "Suitable with Compromises"
+    if final_score >= 78.0 and not compromises:
+        verdict = "Great Match"
+    elif final_score >= 62.0:
+        verdict = "Good, With Trade-Offs"
     else:
-        verdict = "Poor Fit for Priorities"
+        verdict = "Not Ideal For You"
 
     return {
         "suitability_score": final_score,
         "verdict": verdict,
         "compromises": compromises,
         "missing_high_priority_aspects": missing_essential,
+        "forecast_aspects_used": forecast_count,
     }

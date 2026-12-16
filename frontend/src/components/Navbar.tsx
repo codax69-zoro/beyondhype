@@ -2,13 +2,14 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Activity, GitCompare, Search, Sliders, ClipboardCheck } from "lucide-react";
+import { Activity, GitCompare, Search, Sliders, ClipboardCheck, Wand2 } from "lucide-react";
 
 const NAV_ITEMS = [
   { href: "/", label: "Explore", icon: Search },
+  { href: "/finder", label: "Find Best Fit", icon: Sliders },
   { href: "/compare", label: "Compare", icon: GitCompare },
-  { href: "/finder", label: "Finder", icon: Sliders },
-  { href: "/ownership", label: "My Ownership", icon: ClipboardCheck },
+  { href: "/predict", label: "Predict New", icon: Wand2 },
+  { href: "/ownership", label: "Share Review", icon: ClipboardCheck },
 ];
 
 export function Navbar() {
@@ -26,12 +27,12 @@ export function Navbar() {
               BeyondHype
             </span>
             <p className="hidden text-[11px] text-slate-500 sm:block">
-              Know the product beyond the launch
+              Real buyer reviews · Beyond launch hype
             </p>
           </div>
         </Link>
 
-        <nav className="flex items-center gap-1 sm:gap-2">
+        <nav className="flex items-center gap-1 sm:gap-1.5">
           {NAV_ITEMS.map((item) => {
             const Icon = item.icon;
             const active =
@@ -42,14 +43,14 @@ export function Navbar() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition ${
+                className={`flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm font-medium transition sm:px-3 ${
                   active
                     ? "bg-slate-900 text-white"
                     : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
                 }`}
               >
                 <Icon className="h-4 w-4" />
-                <span className="hidden sm:inline">{item.label}</span>
+                <span className="hidden md:inline">{item.label}</span>
               </Link>
             );
           })}

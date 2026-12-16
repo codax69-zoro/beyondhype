@@ -10,6 +10,7 @@ from backend.app.validators.grounding import validate_grounded_summary
 from pipeline.eval.run_eval import evaluate_nlp_pipeline
 from pipeline.ingestion.reddit_client import fetch_reddit_product_evidence
 from pipeline.ingestion.youtube_client import fetch_youtube_product_evidence
+from pipeline.ml.predictor import blend_observed_with_ml_prior
 from pipeline.models import AspectMention
 from pipeline.stats.engine import (
     PERSONA_PRESETS,
@@ -83,12 +84,26 @@ class TestStatsGroundingAndAPI(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             fetch_reddit_product_evidence("sony-wh-ch720n", "Sony WH-CH720N")
 
+    def test_empirical_bayes_ml_blending_tiers(self) -> None:
+        verified = blend_observed_with_ml_prior(82.0, 10, 70.0)
+        self.assertEqual(verified["evidence_tier"], "verified_owners")
+        self.assertEqual(verified["score"], 82.0)
+
+        early = blend_observed_with_ml_prior(80.0, 3, 60.0, smoothing_k=5.0)
+        self.assertEqual(early["evidence_tier"], "early_estimate")
+        self.assertAlmostEqual(early["score"], 67.5, places=1)
+
+        forecast = blend_observed_with_ml_prior(None, 0, 73.4)
+        self.assertEqual(forecast["evidence_tier"], "ai_forecast")
+        self.assertEqual(forecast["score"], 73.4)
+
     def test_eval_benchmark_runs(self) -> None:
         metrics = evaluate_nlp_pipeline()
         self.assertEqual(metrics["benchmark_samples"], 24)
         self.assertGreaterEqual(metrics["disclosure_macro_f1"], 0.85)
         self.assertGreaterEqual(metrics["duration_macro_f1"], 0.85)
         self.assertGreaterEqual(metrics["aspect_polarity_macro_f1"], 0.8)
+        self.assertIsNotNone(metrics["supervised_predictor_lopo_cv"]["lopo_mae"])
         self.assertEqual(len(metrics["grounding_and_ablation"]), 12)
         self.assertTrue(all(g["validated"] for g in metrics["grounding_and_ablation"]))
 
@@ -140,6 +155,30 @@ class TestStatsGroundingAndAPI(unittest.TestCase):
         fb_list = client.get("/ownership-feedback?product_id=sony-wh-ch720n")
         self.assertEqual(fb_list.status_code, 200)
         self.assertGreaterEqual(len(fb_list.json()), 1)
+
+        pred_resp = client.post(
+            "/predict-product",
+            json={
+                "name": "OnePlus Buds 4 Concept",
+                "brand": "OnePlus",
+                "category": "earbuds",
+                "price_inr": 5999,
+                "has_anc": True,
+                "has_ldac": True,
+                "has_dual_driver": True,
+                "has_long_battery": True,
+                "preset": "music_lover",
+            },
+        )
+        self.assertEqual(pred_resp.status_code, 200)
+        pred_body = pred_resp.json()
+        self.assertEqual(len(pred_body["aspects"]), 7)
+        self.assertIsNotNone(pred_body["suitability"]["suitability_score"])
+        self.assertGreaterEqual(len(pred_body["closest_existing_models"]), 1)
+
+        ml_resp = client.get("/ml-metrics")
+        self.assertEqual(ml_resp.status_code, 200)
+        self.assertIsNotNone(ml_resp.json()["lopo_mae"])
 
 
 if __name__ == "__main__":

@@ -10,7 +10,7 @@ from pipeline.ml.predictor import (
     evaluate_leave_one_product_out,
     predict_new_product_profile,
 )
-from pipeline.models import ASPECTS
+from pipeline.models import ALL_ASPECTS
 from pipeline.runner import build_product_metrics, extract_catalog_observations
 from pipeline.stats.engine import PERSONA_PRESETS, compute_personalized_suitability
 
@@ -28,7 +28,7 @@ def resolve_priorities(
     base = dict(PERSONA_PRESETS.get(preset or "balanced", PERSONA_PRESETS["balanced"]))
     if overrides:
         for aspect, level in overrides.items():
-            if aspect in ASPECTS:
+            if aspect in ALL_ASPECTS:
                 base[aspect] = level
     return base
 
@@ -145,13 +145,14 @@ def recommend_products(
     preset: str | None = None,
     overrides: dict[str, str] | None = None,
     max_price_inr: int | None = None,
+    category: str | None = None,
 ) -> list[dict[str, Any]]:
     """Rank all curated products by personalized suitability score using ML priors."""
     priorities = resolve_priorities(preset=preset, overrides=overrides)
     predictor = get_catalog_predictor()
     ranked: list[dict[str, Any]] = []
 
-    for product in db.list_products():
+    for product in db.list_products(category=category):
         if max_price_inr is not None and product["price_inr"] > max_price_inr:
             continue
         raw_sources = get_combined_sources(product["id"])
@@ -183,15 +184,20 @@ def recommend_products(
 
 def predict_unseen_product(payload: dict[str, Any]) -> dict[str, Any]:
     """Predict aspect scorecard and closest peer alternatives for a brand-new gadget."""
-    phrases: list[str] = []
-    if payload.get("has_anc"):
-        phrases.append("active noise cancellation")
-    if payload.get("has_ldac"):
-        phrases.append("ldac hi-res audio")
-    if payload.get("has_dual_driver"):
-        phrases.append("dual dynamic drivers")
-    if payload.get("has_long_battery"):
-        phrases.append("50 hour battery life")
+    flag_to_phrase = {
+        "has_anc": "active noise cancellation",
+        "has_ldac": "ldac hi-res audio",
+        "has_dual_driver": "dual dynamic drivers",
+        "has_long_battery": "18 hours 50 hour battery life",
+        "has_oled_display": "120hz amoled oled display",
+        "has_high_refresh": "120hz 144hz refresh rate",
+        "has_fast_charge": "100w fast charging",
+        "has_metal_build": "aluminum metal build",
+        "has_dedicated_gpu": "rtx dedicated graphics gpu",
+        "has_flagship_chip": "snapdragon 8 m3 flagship processor",
+        "has_stylus_support": "stylus pen support",
+    }
+    phrases = [text for key, text in flag_to_phrase.items() if payload.get(key)]
 
     synthetic_product = {
         "id": "predicted-preview",

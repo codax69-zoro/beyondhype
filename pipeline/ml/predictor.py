@@ -1,7 +1,7 @@
 """Supervised cross-product ML predictor with Empirical-Bayes shrinkage.
 
 Predicts aspect scores for sparse aspects (1 <= n < 8) and brand-new products
-(n = 0) using product metadata, spec signals, and observed sibling aspects.
+(n = 0) across earbuds, headphones, smartphones, laptops, smartwatches, and tablets.
 """
 
 from __future__ import annotations
@@ -15,19 +15,55 @@ from sklearn.linear_model import BayesianRidge, Ridge
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
-from pipeline.models import ASPECTS
+from pipeline.models import get_aspects_for_category
+
+_SPEC_NUMERIC_COLS = [
+    "log_price",
+    "has_anc",
+    "has_ldac",
+    "has_dual_driver",
+    "has_long_battery",
+    "has_oled_display",
+    "has_high_refresh",
+    "has_fast_charge",
+    "has_metal_build",
+    "has_dedicated_gpu",
+    "has_flagship_chip",
+    "has_stylus_support",
+    "product_prior",
+    "category_prior",
+]
 
 
 def extract_spec_flags(official_phrases: list[str]) -> dict[str, int]:
-    """Extract clean binary feature flags from official product spec phrases."""
+    """Extract binary capability flags from official product spec phrases."""
     joined = " ".join(official_phrases).lower()
     return {
         "has_anc": int("anc" in joined or "noise cancel" in joined),
         "has_ldac": int("ldac" in joined or "hi-res" in joined or "hi-fi" in joined),
         "has_dual_driver": int("dual" in joined or "bamboo" in joined or "signature" in joined),
         "has_long_battery": int(
-            any(tok in joined for tok in ("40 hour", "44 hour", "50 hour", "70 hour", "120 hour"))
+            any(
+                tok in joined
+                for tok in (
+                    "14 days", "18 hours", "40 hour", "44 hour", "50 hour",
+                    "70 hour", "75wh", "8000mah", "8840mah", "100 hour", "120 hour",
+                )
+            )
         ),
+        "has_oled_display": int("oled" in joined or "amoled" in joined or "poled" in joined),
+        "has_high_refresh": int("90hz" in joined or "120hz" in joined or "144hz" in joined),
+        "has_fast_charge": int(
+            any(tok in joined for tok in ("67w", "90w", "100w", "120w", "125w", "fast charg", "rapid charge", "flashcharge", "hypercharge"))
+        ),
+        "has_metal_build": int(
+            any(tok in joined for tok in ("metal", "aluminum", "aluminium", "mil-spec", "military grade", "sapphire"))
+        ),
+        "has_dedicated_gpu": int("rtx" in joined or "dedicated" in joined or "graphics gpu" in joined),
+        "has_flagship_chip": int(
+            any(tok in joined for tok in ("snapdragon 8", "snapdragon 7+", "m2", "m3", "a16", "core ultra", "ryzen 7", "tensor"))
+        ),
+        "has_stylus_support": int("stylus" in joined or "pencil" in joined or "s pen" in joined or "smart pen" in joined),
     }
 
 
@@ -44,10 +80,7 @@ def _build_feature_row(
         "brand": product.get("brand", "Other"),
         "aspect": aspect,
         "log_price": math.log1p(price_inr),
-        "has_anc": flags["has_anc"],
-        "has_ldac": flags["has_ldac"],
-        "has_dual_driver": flags["has_dual_driver"],
-        "has_long_battery": flags["has_long_battery"],
+        **flags,
         "product_prior": product_mean_score,
         "category_prior": category_mean_score,
     }
@@ -55,32 +88,19 @@ def _build_feature_row(
 
 def _make_estimator() -> tuple[Pipeline, Pipeline]:
     categorical_cols = ["category", "brand", "aspect"]
-    numeric_cols = [
-        "log_price",
-        "has_anc",
-        "has_ldac",
-        "has_dual_driver",
-        "has_long_battery",
-        "product_prior",
-        "category_prior",
-    ]
     preprocessor = ColumnTransformer(
         transformers=[
-            ("cat", OneHotEncoder(handle_unknown="ignore"), categorical_cols),
-            ("num", StandardScaler(), numeric_cols),
+            ("cat", OneHotEncoder(handle_unknown="ignore", sparse_output=False), categorical_cols),
+            ("num", StandardScaler(), _SPEC_NUMERIC_COLS),
         ]
     )
-    ridge_pipe = Pipeline(
-        [("prep", preprocessor), ("model", Ridge(alpha=12.0))]
-    )
-    bayes_pipe = Pipeline(
-        [("prep", preprocessor), ("model", BayesianRidge())]
-    )
+    ridge_pipe = Pipeline([("prep", preprocessor), ("model", Ridge(alpha=12.0))])
+    bayes_pipe = Pipeline([("prep", preprocessor), ("model", BayesianRidge())])
     return ridge_pipe, bayes_pipe
 
 
 class SupervisedAspectPredictor:
-    """Ensemble of Ridge Regression + Random Forest with Leave-One-Out support."""
+    """Ensemble of Ridge Regression + BayesianRidge with Leave-One-Out support."""
 
     def __init__(self) -> None:
         self.ridge_pipe: Pipeline | None = None
@@ -101,18 +121,7 @@ class SupervisedAspectPredictor:
         self.category_means = df.groupby("category")["target_score"].mean().to_dict()
         self.aspect_means = df.groupby("aspect")["target_score"].mean().to_dict()
 
-        feature_cols = [
-            "category",
-            "brand",
-            "aspect",
-            "log_price",
-            "has_anc",
-            "has_ldac",
-            "has_dual_driver",
-            "has_long_battery",
-            "product_prior",
-            "category_prior",
-        ]
+        feature_cols = ["category", "brand", "aspect", *_SPEC_NUMERIC_COLS]
         X = df[feature_cols]
         y = df["target_score"].to_numpy(dtype=float)
         weights = df["sample_weight"].to_numpy(dtype=float)
@@ -148,9 +157,8 @@ class SupervisedAspectPredictor:
         row = _build_feature_row(product, aspect, prod_prior, cat_prior)
         X_one = pd.DataFrame([row])
         pred_ridge = float(self.ridge_pipe.predict(X_one)[0])
-        pred_rf = float(self.rf_pipe.predict(X_one)[0])
-        # Regularized blend favors Ridge slightly for out-of-sample price/brand stability
-        blended = 0.6 * pred_ridge + 0.4 * pred_rf
+        pred_bayes = float(self.rf_pipe.predict(X_one)[0])
+        blended = 0.6 * pred_ridge + 0.4 * pred_bayes
         return round(max(15.0, min(98.0, blended)), 1)
 
 
@@ -164,7 +172,7 @@ def prepare_training_rows(
     for item in catalog_observations:
         cat = item["product"].get("category", "earbuds")
         pid = item["product"]["id"]
-        for aspect, stats in item["raw_aspect_stats"].items():
+        for _, stats in item["raw_aspect_stats"].items():
             if stats["sample_authors"] >= min_authors_for_train and stats["raw_score"] is not None:
                 cat_scores.setdefault(cat, []).append(float(stats["raw_score"]))
                 prod_scores.setdefault(pid, []).append(float(stats["raw_score"]))
@@ -185,11 +193,12 @@ def prepare_training_rows(
             n_auth = int(stats["sample_authors"])
             raw = stats["raw_score"]
             if n_auth >= min_authors_for_train and raw is not None:
-                # Leave-other-aspects mean prevents target leakage of this specific aspect
                 other_vals = [
                     float(s["raw_score"])
                     for a, s in item["raw_aspect_stats"].items()
-                    if a != aspect and s["sample_authors"] >= min_authors_for_train and s["raw_score"] is not None
+                    if a != aspect
+                    and s["sample_authors"] >= min_authors_for_train
+                    and s["raw_score"] is not None
                 ]
                 prod_prior = float(np.mean(other_vals)) if other_vals else p_avg
                 row = _build_feature_row(product, aspect, prod_prior, cat_avg)
@@ -256,7 +265,6 @@ def evaluate_leave_one_product_out(
             continue
 
         model = SupervisedAspectPredictor().fit(train_rows)
-        # Simulate predicting a brand-new product (no observed sibling scores)
         held_item = next(
             item["product"] for item in catalog_observations if item["product"]["id"] == held_out_pid
         )
@@ -288,9 +296,9 @@ def predict_new_product_profile(
     predictor: SupervisedAspectPredictor,
     product: dict[str, Any],
 ) -> dict[str, dict[str, Any]]:
-    """Predict all 7 aspect scores for a brand-new unseen product."""
+    """Predict the 7 category-specific aspect scores for a brand-new unseen product."""
     result: dict[str, dict[str, Any]] = {}
-    for aspect in ASPECTS:
+    for aspect in get_aspects_for_category(product.get("category")):
         pred_score = predictor.predict_aspect(product, aspect, observed_product_scores=None)
         result[aspect] = {
             "status": "ok",

@@ -1,4 +1,4 @@
-"""Deterministic statistical engine with Empirical-Bayes ML blending for BeyondHype."""
+"""Deterministic statistical engine with Empirical-Bayes ML blending across all categories."""
 
 import math
 from collections import defaultdict
@@ -7,7 +7,13 @@ from typing import Any
 import numpy as np
 
 from pipeline.ml.predictor import SupervisedAspectPredictor, blend_observed_with_ml_prior
-from pipeline.models import ASPECTS, DURATION_BUCKETS, MIN_ASPECT_SAMPLES, AspectMention
+from pipeline.models import (
+    ALL_ASPECTS,
+    DURATION_BUCKETS,
+    MIN_ASPECT_SAMPLES,
+    AspectMention,
+    get_aspects_for_category,
+)
 
 PRIORITY_WEIGHTS: dict[str, float] = {
     "low": 1.0,
@@ -17,6 +23,7 @@ PRIORITY_WEIGHTS: dict[str, float] = {
 }
 
 PERSONA_PRESETS: dict[str, dict[str, str]] = {
+    "balanced": {aspect: "medium" for aspect in ALL_ASPECTS},
     "music_lover": {
         "sound_quality": "essential",
         "anc": "high",
@@ -25,6 +32,13 @@ PERSONA_PRESETS: dict[str, dict[str, str]] = {
         "mic_quality": "low",
         "build_durability": "medium",
         "after_sales_service": "low",
+        "display_quality": "medium",
+        "camera_quality": "low",
+        "performance_thermals": "medium",
+        "software_updates": "medium",
+        "keyboard_trackpad": "low",
+        "health_accuracy": "low",
+        "stylus_accessories": "low",
     },
     "office_calls": {
         "sound_quality": "medium",
@@ -34,6 +48,13 @@ PERSONA_PRESETS: dict[str, dict[str, str]] = {
         "mic_quality": "essential",
         "build_durability": "medium",
         "after_sales_service": "medium",
+        "display_quality": "high",
+        "camera_quality": "medium",
+        "performance_thermals": "high",
+        "software_updates": "high",
+        "keyboard_trackpad": "essential",
+        "health_accuracy": "medium",
+        "stylus_accessories": "medium",
     },
     "traveller": {
         "sound_quality": "medium",
@@ -43,8 +64,30 @@ PERSONA_PRESETS: dict[str, dict[str, str]] = {
         "mic_quality": "medium",
         "build_durability": "high",
         "after_sales_service": "medium",
+        "display_quality": "medium",
+        "camera_quality": "high",
+        "performance_thermals": "medium",
+        "software_updates": "medium",
+        "keyboard_trackpad": "medium",
+        "health_accuracy": "essential",
+        "stylus_accessories": "low",
     },
-    "balanced": {aspect: "medium" for aspect in ASPECTS},
+    "creator_power": {
+        "sound_quality": "high",
+        "anc": "high",
+        "comfort": "medium",
+        "battery_longevity": "high",
+        "mic_quality": "high",
+        "build_durability": "high",
+        "after_sales_service": "high",
+        "display_quality": "essential",
+        "camera_quality": "essential",
+        "performance_thermals": "essential",
+        "software_updates": "high",
+        "keyboard_trackpad": "high",
+        "health_accuracy": "medium",
+        "stylus_accessories": "essential",
+    },
 }
 
 
@@ -155,10 +198,13 @@ def compute_lifecycle_cohorts(mentions: list[AspectMention]) -> list[dict[str, A
     return cohorts
 
 
-def extract_raw_aspect_stats(mentions: list[AspectMention]) -> dict[str, dict[str, Any]]:
-    """Extract raw unweighted aspect scores and author counts prior to ML blending."""
+def extract_raw_aspect_stats(
+    mentions: list[AspectMention],
+    category: str | None = None,
+) -> dict[str, dict[str, Any]]:
+    """Extract raw unweighted aspect scores and author counts for a category's aspects."""
     stats: dict[str, dict[str, Any]] = {}
-    for aspect in ASPECTS:
+    for aspect in get_aspects_for_category(category):
         aspect_mentions = [m for m in mentions if m.aspect == aspect]
         unique_authors = len({m.author_hash for m in aspect_mentions})
         if not aspect_mentions:
@@ -187,7 +233,8 @@ def compute_aspect_breakdown(
     product: dict[str, Any] | None = None,
 ) -> dict[str, dict[str, Any]]:
     """Compute per-aspect scores, blending sparse/unseen aspects with supervised ML priors."""
-    raw_stats = extract_raw_aspect_stats(mentions)
+    category = product.get("category") if product else None
+    raw_stats = extract_raw_aspect_stats(mentions, category=category)
     observed_map = {
         a: float(s["raw_score"])
         for a, s in raw_stats.items()
@@ -195,7 +242,7 @@ def compute_aspect_breakdown(
     }
 
     result: dict[str, dict[str, Any]] = {}
-    for aspect in ASPECTS:
+    for aspect in get_aspects_for_category(category):
         s = raw_stats[aspect]
         unique_authors = s["sample_authors"]
         raw_score = s["raw_score"]
@@ -252,13 +299,14 @@ def compute_aspect_breakdown(
 def rank_silent_dealbreakers(
     mentions: list[AspectMention],
     user_priorities: dict[str, str] | None = None,
+    category: str | None = None,
 ) -> list[dict[str, Any]]:
     """Rank minority severe issues using D = F * S * R * C with consumer-friendly labels."""
     priorities = user_priorities or PERSONA_PRESETS["balanced"]
     severity_map = {"low": 0.25, "moderate": 0.6, "high": 1.0}
     dealbreakers: list[dict[str, Any]] = []
 
-    for aspect in ASPECTS:
+    for aspect in get_aspects_for_category(category):
         aspect_mentions = [m for m in mentions if m.aspect == aspect]
         unique_authors = {m.author_hash for m in aspect_mentions}
         if not unique_authors:
@@ -327,9 +375,8 @@ def compute_personalized_suitability(
         "ai_forecast": 0.75,
     }
 
-    for aspect in ASPECTS:
+    for aspect, info in aspect_breakdown.items():
         weight = PRIORITY_WEIGHTS.get(user_priorities.get(aspect, "medium"), 2.0)
-        info = aspect_breakdown.get(aspect, {"status": "insufficient_data", "score": None})
         if info["status"] != "ok" or info["score"] is None:
             if weight >= 3.0:
                 missing_essential.append(aspect)

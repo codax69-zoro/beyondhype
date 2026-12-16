@@ -1,7 +1,84 @@
-export type Category = "earbuds" | "headphones";
+export type Category =
+  | "earbuds"
+  | "headphones"
+  | "smartphones"
+  | "laptops"
+  | "smartwatches"
+  | "tablets";
 export type PriorityLevel = "low" | "medium" | "high" | "essential";
-export type PresetKey = "balanced" | "music_lover" | "office_calls" | "traveller";
+export type PresetKey =
+  | "balanced"
+  | "music_lover"
+  | "office_calls"
+  | "traveller"
+  | "creator_power";
 export type EvidenceTier = "verified_owners" | "early_estimate" | "ai_forecast" | "insufficient_data";
+
+export const CATEGORY_LABELS: Record<Category, string> = {
+  earbuds: "Earbuds",
+  headphones: "Headphones",
+  smartphones: "Smartphones",
+  laptops: "Laptops",
+  smartwatches: "Smartwatches",
+  tablets: "Tablets",
+};
+
+export const CATEGORY_ASPECTS: Record<Category, string[]> = {
+  earbuds: [
+    "sound_quality",
+    "anc",
+    "comfort",
+    "battery_longevity",
+    "mic_quality",
+    "build_durability",
+    "after_sales_service",
+  ],
+  headphones: [
+    "sound_quality",
+    "anc",
+    "comfort",
+    "battery_longevity",
+    "mic_quality",
+    "build_durability",
+    "after_sales_service",
+  ],
+  smartphones: [
+    "display_quality",
+    "camera_quality",
+    "performance_thermals",
+    "software_updates",
+    "battery_longevity",
+    "build_durability",
+    "after_sales_service",
+  ],
+  laptops: [
+    "display_quality",
+    "performance_thermals",
+    "keyboard_trackpad",
+    "sound_quality",
+    "battery_longevity",
+    "build_durability",
+    "after_sales_service",
+  ],
+  smartwatches: [
+    "health_accuracy",
+    "display_quality",
+    "comfort",
+    "software_updates",
+    "battery_longevity",
+    "build_durability",
+    "after_sales_service",
+  ],
+  tablets: [
+    "display_quality",
+    "performance_thermals",
+    "stylus_accessories",
+    "software_updates",
+    "battery_longevity",
+    "build_durability",
+    "after_sales_service",
+  ],
+};
 
 export const ASPECT_LABELS: Record<string, string> = {
   sound_quality: "Sound Quality",
@@ -11,6 +88,13 @@ export const ASPECT_LABELS: Record<string, string> = {
   mic_quality: "Mic & Call Quality",
   build_durability: "Build Quality",
   after_sales_service: "Customer Service",
+  display_quality: "Display & Screen",
+  camera_quality: "Camera Quality",
+  performance_thermals: "Speed & Cooling",
+  software_updates: "Software & Updates",
+  keyboard_trackpad: "Keyboard & Trackpad",
+  health_accuracy: "Health & GPS Accuracy",
+  stylus_accessories: "Stylus & Accessories",
 };
 
 export const DURATION_LABELS: Record<string, string> = {
@@ -189,9 +273,13 @@ export async function fetchRecommendations(payload: {
   preset?: PresetKey;
   priorities?: Record<string, PriorityLevel>;
   maxPriceInr?: number;
+  category?: string;
 }) {
-  const query = payload.maxPriceInr ? `?max_price_inr=${payload.maxPriceInr}` : "";
-  const res = await fetch(`${API_BASE}/recommend${query}`, {
+  const params = new URLSearchParams();
+  if (payload.maxPriceInr) params.set("max_price_inr", String(payload.maxPriceInr));
+  if (payload.category && payload.category !== "all") params.set("category", payload.category);
+  const qs = params.toString() ? `?${params.toString()}` : "";
+  const res = await fetch(`${API_BASE}/recommend${qs}`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
@@ -212,6 +300,13 @@ export async function predictNewProduct(payload: {
   has_ldac: boolean;
   has_dual_driver: boolean;
   has_long_battery: boolean;
+  has_oled_display: boolean;
+  has_high_refresh: boolean;
+  has_fast_charge: boolean;
+  has_metal_build: boolean;
+  has_dedicated_gpu: boolean;
+  has_flagship_chip: boolean;
+  has_stylus_support: boolean;
   preset: PresetKey;
 }): Promise<PredictProductResponse> {
   const res = await fetch(`${API_BASE}/predict-product`, {

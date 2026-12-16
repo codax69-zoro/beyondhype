@@ -56,7 +56,7 @@ def evaluate_nlp_pipeline(gold_path: Path = GOLD_PATH) -> dict[str, Any]:
             ownership_confidence=conf,
             specificity_score=spec,
         )
-        mentions = extract_aspect_mentions(src)
+        mentions = extract_aspect_mentions(src, category=row.get("category"))
         matched = [m for m in mentions if m.aspect == row["expected_aspect"]]
         if not matched:
             pred_polarity = "missing"

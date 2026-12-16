@@ -2,6 +2,7 @@
   {
     "id": "gold-1",
     "held_out_group": "product:nothing-ear-a",
+    "category": "earbuds",
     "platform": "youtube",
     "raw_text": "Day 1 unboxing: sound clarity is crisp and ANC works nicely. Use code KRISH10.",
     "description": "Sponsored by Nothing #ad",
@@ -13,6 +14,7 @@
   {
     "id": "gold-2",
     "held_out_group": "product:nothing-ear-a",
+    "category": "earbuds",
     "platform": "youtube",
     "raw_text": "Bought with my own money. Battery backup holds 6 hours easily.",
     "description": "Self purchased",
@@ -24,6 +26,7 @@
   {
     "id": "gold-3",
     "held_out_group": "product:nothing-ear-a",
+    "category": "earbuds",
     "platform": "reddit",
     "raw_text": "Using for 7 months now. Mic quality in Mumbai traffic is terrible and unusable.",
     "description": "",
@@ -35,6 +38,7 @@
   {
     "id": "gold-4",
     "held_out_group": "product:nothing-ear-a",
+    "category": "earbuds",
     "platform": "reddit",
     "raw_text": "After 4 months of daily gym use, build durability is poor and case hinge broke.",
     "description": "",
@@ -46,6 +50,7 @@
   {
     "id": "gold-5",
     "held_out_group": "product:realme-buds-air-6-pro",
+    "category": "earbuds",
     "platform": "youtube",
     "raw_text": "First impressions: LDAC audio sounds clean and comfort is lightweight.",
     "description": "Buy here amzn.to/realme6",
@@ -57,6 +62,7 @@
   {
     "id": "gold-6",
     "held_out_group": "product:realme-buds-air-6-pro",
+    "category": "earbuds",
     "platform": "reddit",
     "raw_text": "2 months in: ANC is badiya and sound is paisa vasool.",
     "description": "",
@@ -68,6 +74,7 @@
   {
     "id": "gold-7",
     "held_out_group": "product:realme-buds-air-6-pro",
+    "category": "earbuds",
     "platform": "reddit",
     "raw_text": "After 9 months, service center refused replacement and customer support was pathetic.",
     "description": "",
@@ -79,6 +86,7 @@
   {
     "id": "gold-8",
     "held_out_group": "product:realme-buds-air-6-pro",
+    "category": "earbuds",
     "platform": "reddit",
     "raw_text": "6 months update: battery draining fast on left bud and stopped working.",
     "description": "",
@@ -90,6 +98,7 @@
   {
     "id": "gold-9",
     "held_out_group": "product:sennheiser-accentum",
+    "category": "headphones",
     "platform": "youtube",
     "raw_text": "Launch review: Sound clarity is excellent for studio tracks.",
     "description": "Review unit provided by Sennheiser",
@@ -101,6 +110,7 @@
   {
     "id": "gold-10",
     "held_out_group": "product:sennheiser-accentum",
+    "category": "headphones",
     "platform": "reddit",
     "raw_text": "Using for 1 year: battery backup is still solid and lasts 45 hours.",
     "description": "",
@@ -112,6 +122,7 @@
   {
     "id": "gold-11",
     "held_out_group": "product:sennheiser-accentum",
+    "category": "headphones",
     "platform": "reddit",
     "raw_text": "3 weeks in: clamping comfort is painful during 2 hour calls.",
     "description": "",
@@ -123,6 +134,7 @@
   {
     "id": "gold-12",
     "held_out_group": "product:sennheiser-accentum",
+    "category": "headphones",
     "platform": "reddit",
     "raw_text": "After 5 months, ANC is good for flights and cuts engine noise.",
     "description": "",
@@ -134,6 +146,7 @@
   {
     "id": "gold-13",
     "held_out_group": "product:boat-nirvana-ion-anc",
+    "category": "earbuds",
     "platform": "youtube",
     "raw_text": "Launch week review: Massive bass sound and great battery.",
     "description": "Check fkrt.it/boation",
@@ -145,6 +158,7 @@
   {
     "id": "gold-14",
     "held_out_group": "product:boat-nirvana-ion-anc",
+    "category": "earbuds",
     "platform": "reddit",
     "raw_text": "6 months review: mic quality outdoors is bekaar and muffled.",
     "description": "",
@@ -156,6 +170,7 @@
   {
     "id": "gold-15",
     "held_out_group": "product:boat-nirvana-ion-anc",
+    "category": "earbuds",
     "platform": "reddit",
     "raw_text": "45 days usage: build plastic cracked and lid feels loose.",
     "description": "",
@@ -167,6 +182,7 @@
   {
     "id": "gold-16",
     "held_out_group": "product:boat-nirvana-ion-anc",
+    "category": "earbuds",
     "platform": "reddit",
     "raw_text": "After 8 months, service center denied warranty and customer support is bad.",
     "description": "",
@@ -178,6 +194,7 @@
   {
     "id": "gold-17",
     "held_out_group": "product:jbl-tune-770nc",
+    "category": "headphones",
     "platform": "youtube",
     "raw_text": "Not sponsored: Battery lasts 65 hours and sound is punchy.",
     "description": "Purchased it myself",
@@ -189,6 +206,7 @@
   {
     "id": "gold-18",
     "held_out_group": "product:jbl-tune-770nc",
+    "category": "headphones",
     "platform": "reddit",
     "raw_text": "3 months in: ANC is not good on metro commute and feels weak.",
     "description": "",
@@ -200,6 +218,7 @@
   {
     "id": "gold-19",
     "held_out_group": "product:jbl-tune-770nc",
+    "category": "headphones",
     "platform": "reddit",
     "raw_text": "10 months update: build hinge is sturdy and reliable.",
     "description": "",
@@ -211,6 +230,7 @@
   {
     "id": "gold-20",
     "held_out_group": "product:jbl-tune-770nc",
+    "category": "headphones",
     "platform": "reddit",
     "raw_text": "2 weeks in: comfort is fine for short sessions.",
     "description": "",
@@ -222,6 +242,7 @@
   {
     "id": "gold-21",
     "held_out_group": "product:oppo-enco-air-3-pro",
+    "category": "earbuds",
     "platform": "youtube",
     "raw_text": "Paid promotion: LDAC vocals and clarity sound amazing.",
     "description": "In collaboration with OPPO",
@@ -233,6 +254,7 @@
   {
     "id": "gold-22",
     "held_out_group": "product:oppo-enco-air-3-pro",
+    "category": "earbuds",
     "platform": "reddit",
     "raw_text": "11 months review: battery backup degraded to 3 hours.",
     "description": "",
@@ -244,6 +266,7 @@
   {
     "id": "gold-23",
     "held_out_group": "product:oppo-enco-air-3-pro",
+    "category": "earbuds",
     "platform": "reddit",
     "raw_text": "60 days usage: comfort is lightweight and great for running.",
     "description": "",
@@ -255,6 +278,7 @@
   {
     "id": "gold-24",
     "held_out_group": "product:oppo-enco-air-3-pro",
+    "category": "earbuds",
     "platform": "reddit",
     "raw_text": "4 months in: mic call quality in traffic is poor.",
     "description": "",
@@ -262,5 +286,149 @@
     "expected_duration": "90_180d",
     "expected_aspect": "mic_quality",
     "expected_polarity": "negative"
+  },
+  {
+    "id": "gold-25",
+    "held_out_group": "product:google-pixel-8a",
+    "category": "smartphones",
+    "platform": "youtube",
+    "raw_text": "Launch review: Pixel camera night mode photos look crisp and vivid.",
+    "description": "Sponsored by Google #ad",
+    "expected_disclosure": "declared_sponsor",
+    "expected_duration": "launch",
+    "expected_aspect": "camera_quality",
+    "expected_polarity": "positive"
+  },
+  {
+    "id": "gold-26",
+    "held_out_group": "product:google-pixel-8a",
+    "category": "smartphones",
+    "platform": "reddit",
+    "raw_text": "Using for 7 months in summer: Tensor chip performance heating is bad on 5G.",
+    "description": "",
+    "expected_disclosure": "undetermined",
+    "expected_duration": "180d_plus",
+    "expected_aspect": "performance_thermals",
+    "expected_polarity": "negative"
+  },
+  {
+    "id": "gold-27",
+    "held_out_group": "product:poco-x6-pro",
+    "category": "smartphones",
+    "platform": "reddit",
+    "raw_text": "3 months in: HyperOS software updates brought buggy UI and bloatware.",
+    "description": "",
+    "expected_disclosure": "undetermined",
+    "expected_duration": "90_180d",
+    "expected_aspect": "software_updates",
+    "expected_polarity": "negative"
+  },
+  {
+    "id": "gold-28",
+    "held_out_group": "product:oneplus-nord-4",
+    "category": "smartphones",
+    "platform": "reddit",
+    "raw_text": "6 months update: 120Hz AMOLED display is bright and clean.",
+    "description": "",
+    "expected_disclosure": "undetermined",
+    "expected_duration": "180d_plus",
+    "expected_aspect": "display_quality",
+    "expected_polarity": "positive"
+  },
+  {
+    "id": "gold-29",
+    "held_out_group": "product:hp-victus-16",
+    "category": "laptops",
+    "platform": "youtube",
+    "raw_text": "Day 1 review: Ryzen gaming performance is fast and smooth.",
+    "description": "Buy link amzn.to/victus16",
+    "expected_disclosure": "affiliate_only",
+    "expected_duration": "launch",
+    "expected_aspect": "performance_thermals",
+    "expected_polarity": "positive"
+  },
+  {
+    "id": "gold-30",
+    "held_out_group": "product:hp-victus-16",
+    "category": "laptops",
+    "platform": "reddit",
+    "raw_text": "After 9 months, screen hinge feels loose and plastic build creaks.",
+    "description": "",
+    "expected_disclosure": "undetermined",
+    "expected_duration": "180d_plus",
+    "expected_aspect": "build_durability",
+    "expected_polarity": "negative"
+  },
+  {
+    "id": "gold-31",
+    "held_out_group": "product:lenovo-thinkpad-e14",
+    "category": "laptops",
+    "platform": "reddit",
+    "raw_text": "Using for 8 months: keyboard typing is responsive and trackpad feels solid.",
+    "description": "",
+    "expected_disclosure": "undetermined",
+    "expected_duration": "180d_plus",
+    "expected_aspect": "keyboard_trackpad",
+    "expected_polarity": "positive"
+  },
+  {
+    "id": "gold-32",
+    "held_out_group": "product:asus-zenbook-14-oled",
+    "category": "laptops",
+    "platform": "youtube",
+    "raw_text": "Bought with my own money: 3K OLED display looks vivid and sharp.",
+    "description": "Self purchased",
+    "expected_disclosure": "self_purchased_claim",
+    "expected_duration": "launch",
+    "expected_aspect": "display_quality",
+    "expected_polarity": "positive"
+  },
+  {
+    "id": "gold-33",
+    "held_out_group": "product:amazfit-gtr-4",
+    "category": "smartwatches",
+    "platform": "reddit",
+    "raw_text": "7 months update: dual-band GPS and heart rate accuracy are reliable for runs.",
+    "description": "",
+    "expected_disclosure": "undetermined",
+    "expected_duration": "180d_plus",
+    "expected_aspect": "health_accuracy",
+    "expected_polarity": "positive"
+  },
+  {
+    "id": "gold-34",
+    "held_out_group": "product:noise-colorfit-pro-5-max",
+    "category": "smartwatches",
+    "platform": "reddit",
+    "raw_text": "4 months in: step sensor tracking is inaccurate and software sync is buggy.",
+    "description": "",
+    "expected_disclosure": "undetermined",
+    "expected_duration": "90_180d",
+    "expected_aspect": "health_accuracy",
+    "expected_polarity": "negative"
+  },
+  {
+    "id": "gold-35",
+    "held_out_group": "product:xiaomi-pad-6",
+    "category": "tablets",
+    "platform": "reddit",
+    "raw_text": "Using for 9 months: Smart Pen stylus note taking is smooth and responsive.",
+    "description": "",
+    "expected_disclosure": "undetermined",
+    "expected_duration": "180d_plus",
+    "expected_aspect": "stylus_accessories",
+    "expected_polarity": "positive"
+  },
+  {
+    "id": "gold-36",
+    "held_out_group": "product:oneplus-pad-go",
+    "category": "tablets",
+    "platform": "reddit",
+    "raw_text": "6 months review: ReadFit display is bright and battery backup is great.",
+    "description": "",
+    "expected_disclosure": "undetermined",
+    "expected_duration": "180d_plus",
+    "expected_aspect": "display_quality",
+    "expected_polarity": "positive"
   }
 ]

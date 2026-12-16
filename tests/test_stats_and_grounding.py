@@ -99,12 +99,12 @@ class TestStatsGroundingAndAPI(unittest.TestCase):
 
     def test_eval_benchmark_runs(self) -> None:
         metrics = evaluate_nlp_pipeline()
-        self.assertEqual(metrics["benchmark_samples"], 24)
+        self.assertEqual(metrics["benchmark_samples"], 36)
         self.assertGreaterEqual(metrics["disclosure_macro_f1"], 0.85)
         self.assertGreaterEqual(metrics["duration_macro_f1"], 0.85)
         self.assertGreaterEqual(metrics["aspect_polarity_macro_f1"], 0.8)
         self.assertIsNotNone(metrics["supervised_predictor_lopo_cv"]["lopo_mae"])
-        self.assertEqual(len(metrics["grounding_and_ablation"]), 12)
+        self.assertEqual(len(metrics["grounding_and_ablation"]), 42)
         self.assertTrue(all(g["validated"] for g in metrics["grounding_and_ablation"]))
 
     def test_fastapi_endpoints(self) -> None:
@@ -116,7 +116,11 @@ class TestStatsGroundingAndAPI(unittest.TestCase):
 
         products = client.get("/products")
         self.assertEqual(products.status_code, 200)
-        self.assertEqual(len(products.json()), 12)
+        self.assertEqual(len(products.json()), 42)
+
+        laptops = client.get("/products?category=laptops")
+        self.assertEqual(laptops.status_code, 200)
+        self.assertEqual(len(laptops.json()), 10)
 
         report = client.get("/products/sony-wh-ch720n/report?preset=music_lover")
         self.assertEqual(report.status_code, 200)
@@ -125,6 +129,10 @@ class TestStatsGroundingAndAPI(unittest.TestCase):
         self.assertIn("divergence", body["metrics"])
         self.assertIn("dealbreakers", body["metrics"])
 
+        phone_report = client.get("/products/google-pixel-8a/report")
+        self.assertEqual(phone_report.status_code, 200)
+        self.assertIn("camera_quality", phone_report.json()["metrics"]["aspects"])
+
         cmp_resp = client.get("/compare?product_a=sony-wh-ch720n&product_b=oneplus-buds-3")
         self.assertEqual(cmp_resp.status_code, 200)
         self.assertIn("product_a", cmp_resp.json())
@@ -132,10 +140,10 @@ class TestStatsGroundingAndAPI(unittest.TestCase):
         missing = client.get("/products/nonexistent/report")
         self.assertEqual(missing.status_code, 404)
 
-        rec = client.post("/recommend", json={"preset": "music_lover"})
+        rec = client.post("/recommend?category=laptops", json={"preset": "office_calls"})
         self.assertEqual(rec.status_code, 200)
         ranked = rec.json()
-        self.assertEqual(len(ranked), 12)
+        self.assertEqual(len(ranked), 10)
         top = ranked[0]
         self.assertIsNotNone(top["suitability"]["suitability_score"])
         self.assertGreaterEqual(top["suitability"]["suitability_score"], 0.0)
@@ -175,6 +183,24 @@ class TestStatsGroundingAndAPI(unittest.TestCase):
         self.assertEqual(len(pred_body["aspects"]), 7)
         self.assertIsNotNone(pred_body["suitability"]["suitability_score"])
         self.assertGreaterEqual(len(pred_body["closest_existing_models"]), 1)
+
+        laptop_pred = client.post(
+            "/predict-product",
+            json={
+                "name": "Lenovo IdeaPad Pro 5i",
+                "brand": "Lenovo",
+                "category": "laptops",
+                "price_inr": 89990,
+                "has_oled_display": True,
+                "has_high_refresh": True,
+                "has_metal_build": True,
+                "has_flagship_chip": True,
+                "has_long_battery": True,
+                "preset": "creator_power",
+            },
+        )
+        self.assertEqual(laptop_pred.status_code, 200)
+        self.assertIn("keyboard_trackpad", laptop_pred.json()["aspects"])
 
         ml_resp = client.get("/ml-metrics")
         self.assertEqual(ml_resp.status_code, 200)

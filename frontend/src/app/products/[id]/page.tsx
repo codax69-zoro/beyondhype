@@ -126,6 +126,7 @@ export default function ProductSignalReportPage() {
           {(
             [
               ["balanced", "Everyday user"],
+              ["creator_power", "Creator & power"],
               ["music_lover", "Music lover"],
               ["office_calls", "Office & calls"],
               ["traveller", "Traveller"],

@@ -6,7 +6,9 @@ CREATE TABLE IF NOT EXISTS products (
     id TEXT PRIMARY KEY,
     name TEXT NOT NULL,
     brand TEXT NOT NULL,
-    category TEXT NOT NULL CHECK (category IN ('earbuds', 'headphones')),
+    category TEXT NOT NULL CHECK (
+        category IN ('earbuds', 'headphones', 'smartphones', 'laptops', 'smartwatches', 'tablets')
+    ),
     price_inr INTEGER NOT NULL CHECK (price_inr > 0),
     launch_date DATE,
     official_marketing_phrases JSONB NOT NULL DEFAULT '[]'::jsonb,
@@ -64,17 +66,7 @@ CREATE TABLE IF NOT EXISTS aspect_mentions (
     id TEXT PRIMARY KEY,
     source_id TEXT NOT NULL REFERENCES sources(id) ON DELETE CASCADE,
     product_id TEXT NOT NULL REFERENCES products(id) ON DELETE CASCADE,
-    aspect TEXT NOT NULL CHECK (
-        aspect IN (
-            'sound_quality',
-            'anc',
-            'comfort',
-            'battery_longevity',
-            'mic_quality',
-            'build_durability',
-            'after_sales_service'
-        )
-    ),
+    aspect TEXT NOT NULL,
     sentiment_score DOUBLE PRECISION NOT NULL CHECK (sentiment_score >= -1.0 AND sentiment_score <= 1.0),
     severity TEXT NOT NULL CHECK (severity IN ('low', 'moderate', 'high')),
     quote_span TEXT NOT NULL,

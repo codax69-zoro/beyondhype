@@ -3,8 +3,8 @@ import "./globals.css";
 import { Navbar } from "@/components/Navbar";
 
 export const metadata: Metadata = {
-  title: "BeyondHype — Product Intelligence & Ownership Analytics",
-  description: "Know the product beyond the launch.",
+  title: "BeyondHype — Real Buyer Reviews & Smart AI Forecasts",
+  description: "See how earbuds and headphones hold up after months of real use.",
 };
 
 export default function RootLayout({

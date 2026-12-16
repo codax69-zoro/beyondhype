@@ -4,6 +4,7 @@ from dataclasses import asdict
 from typing import Any
 
 from pipeline.cleaning.normalizer import deduplicate_texts, normalize_hinglish_text
+from pipeline.ml.predictor import SupervisedAspectPredictor
 from pipeline.models import AspectMention, SourceRecord
 from pipeline.nlp.aspect_extractor import extract_aspect_mentions
 from pipeline.nlp.classifier import (
@@ -19,6 +20,7 @@ from pipeline.stats.engine import (
     compute_creator_owner_divergence,
     compute_lifecycle_cohorts,
     compute_personalized_suitability,
+    extract_raw_aspect_stats,
     rank_silent_dealbreakers,
 )
 
@@ -70,19 +72,41 @@ def process_raw_sources(raw_items: list[dict[str, Any]]) -> list[SourceRecord]:
     return records
 
 
+def extract_product_mentions(raw_sources: list[dict[str, Any]]) -> tuple[list[SourceRecord], list[AspectMention]]:
+    """Process sources and extract independent aspect mentions."""
+    sources = process_raw_sources(raw_sources)
+    independent_sources = [s for s in sources if s.duplicate_cluster_id is None]
+    mentions: list[AspectMention] = []
+    for src in independent_sources:
+        mentions.extend(extract_aspect_mentions(src))
+    return independent_sources, mentions
+
+
+def extract_catalog_observations(
+    products_with_sources: list[tuple[dict[str, Any], list[dict[str, Any]]]],
+) -> list[dict[str, Any]]:
+    """Extract raw aspect observations across the catalog for supervised training."""
+    observations: list[dict[str, Any]] = []
+    for product, raw_sources in products_with_sources:
+        _, mentions = extract_product_mentions(raw_sources)
+        observations.append(
+            {
+                "product": product,
+                "raw_aspect_stats": extract_raw_aspect_stats(mentions),
+            }
+        )
+    return observations
+
+
 def build_product_metrics(
     product: dict[str, Any],
     raw_sources: list[dict[str, Any]],
     user_priorities: dict[str, str] | None = None,
     min_aspect_samples: int = 8,
+    predictor: SupervisedAspectPredictor | None = None,
 ) -> dict[str, Any]:
     """Run the complete deterministic pipeline for a single product."""
-    sources = process_raw_sources(raw_sources)
-    independent_sources = [s for s in sources if s.duplicate_cluster_id is None]
-
-    mentions: list[AspectMention] = []
-    for src in independent_sources:
-        mentions.extend(extract_aspect_mentions(src))
+    independent_sources, mentions = extract_product_mentions(raw_sources)
 
     creator_sources = [s for s in independent_sources if s.platform == "youtube"]
     talking_points = detect_repeated_talking_points(
@@ -98,7 +122,12 @@ def build_product_metrics(
 
     divergence = compute_creator_owner_divergence(mentions)
     cohorts = compute_lifecycle_cohorts(mentions)
-    aspects = compute_aspect_breakdown(mentions, min_samples=min_aspect_samples)
+    aspects = compute_aspect_breakdown(
+        mentions,
+        min_samples=min_aspect_samples,
+        predictor=predictor,
+        product=product,
+    )
     dealbreakers = rank_silent_dealbreakers(mentions, user_priorities=user_priorities)
     suitability = compute_personalized_suitability(
         aspects, user_priorities or PERSONA_PRESETS["balanced"]

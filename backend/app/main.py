@@ -4,20 +4,26 @@ from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 
 from backend.app.db.database import get_product
-from backend.app.schemas import OwnershipFeedbackRequest, PriorityProfileRequest
+from backend.app.schemas import (
+    OwnershipFeedbackRequest,
+    PredictProductRequest,
+    PriorityProfileRequest,
+)
 from backend.app.services.report_service import (
     compare_products,
+    get_ml_cv_metrics,
     get_product_report,
     list_ownership_feedback,
     load_curated_products,
+    predict_unseen_product,
     recommend_products,
     save_ownership_feedback,
 )
 
 app = FastAPI(
     title="BeyondHype API",
-    description="Product Intelligence & Ownership Lifecycle Analytics",
-    version="0.1.0",
+    description="Real Buyer Reviews & Predictive Audio Guide",
+    version="0.2.0",
 )
 
 app.add_middleware(
@@ -49,7 +55,7 @@ def read_product_report(
     product_id: str,
     preset: str | None = Query(default="balanced"),
 ) -> dict:
-    """Return full deterministic metrics and grounded summary for a product."""
+    """Return full deterministic metrics, ML priors, and grounded summary."""
     report = get_product_report(product_id, preset=preset)
     if not report:
         raise HTTPException(status_code=404, detail="Product not found")
@@ -80,6 +86,18 @@ def recommend_by_priorities(
         overrides=profile.priorities,
         max_price_inr=max_price_inr,
     )
+
+
+@app.post("/predict-product")
+def predict_new_product(request: PredictProductRequest) -> dict:
+    """Predict all 7 aspect scores and fit for a brand-new unseen audio gadget."""
+    return predict_unseen_product(request.model_dump())
+
+
+@app.get("/ml-metrics")
+def read_ml_metrics() -> dict:
+    """Return Leave-One-Product-Out CV accuracy for the supervised predictor."""
+    return get_ml_cv_metrics()
 
 
 @app.get("/ownership-feedback")

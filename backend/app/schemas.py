@@ -22,3 +22,20 @@ class OwnershipFeedbackRequest(BaseModel):
     price_paid_inr: int | None = Field(default=None, gt=0)
     aspect_ratings: dict[str, int] = Field(default_factory=dict)
     issues_text: str = Field(default="", max_length=2000)
+
+
+class PredictProductRequest(BaseModel):
+    """Request schema to predict scores for a brand-new unseen audio product."""
+
+    name: str = Field(min_length=2, max_length=120)
+    brand: str = Field(default="Other", max_length=60)
+    category: Literal["earbuds", "headphones"] = "earbuds"
+    price_inr: int = Field(ge=500, le=100000)
+    has_anc: bool = True
+    has_ldac: bool = False
+    has_dual_driver: bool = False
+    has_long_battery: bool = True
+    preset: Literal["music_lover", "office_calls", "traveller", "balanced"] = "balanced"
+    priorities: dict[str, Literal["low", "medium", "high", "essential"]] = Field(
+        default_factory=dict
+    )

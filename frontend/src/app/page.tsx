@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Headphones, Search, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowRight, Headphones, Search, ShieldCheck, Sparkles, Wand2 } from "lucide-react";
 import { fetchProducts, fetchRecommendations, Product } from "@/lib/api";
 
 interface RankedEntry {
@@ -46,8 +46,8 @@ export default function HomePage() {
         if (!active) return;
         setError(
           err instanceof Error
-            ? `${err.message}. Make sure FastAPI is running on port 8000.`
-            : "Failed to reach API."
+            ? `${err.message}. Make sure the backend server is running.`
+            : "Could not load products."
         );
       }
     }
@@ -72,18 +72,25 @@ export default function HomePage() {
   return (
     <div className="space-y-8">
       <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-        <div className="max-w-3xl space-y-3">
-          <div className="inline-flex items-center gap-2 rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">
-            <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
-            Evidence-Based Audio Intelligence · India Market MVP
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div className="max-w-2xl space-y-3">
+            <div className="inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
+              <ShieldCheck className="h-3.5 w-3.5" />
+              Real Buyer Reviews · Smart AI Forecasts
+            </div>
+            <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+              See how gadgets actually hold up after months of real use.
+            </h1>
+            <p className="text-slate-600">
+              We compare Day-1 YouTube hype against months-later owner reviews—and use smart AI predictions to fill in the gaps on newer models.
+            </p>
           </div>
-          <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
-            Know the product beyond the launch.
-          </h1>
-          <p className="text-slate-600">
-            Compare launch-week creator impressions against 6–12 month ownership experiences,
-            aspect-level durability, and silent dealbreakers—with every claim linked to raw evidence.
-          </p>
+          <Link
+            href="/predict"
+            className="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-slate-800"
+          >
+            <Wand2 className="h-4 w-4" /> Predict a New Gadget
+          </Link>
         </div>
 
         <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -124,8 +131,18 @@ export default function HomePage() {
       <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {filtered.map((product) => {
           const info = ranked[product.id];
-          const hasEvidence = (info?.independent_sources ?? 0) > 0;
           const divPts = info?.divergence.divergence_pts ?? 0;
+          const matchScore = info?.suitability.suitability_score;
+
+          let gapLabel = "Matches the hype";
+          let gapColor = "text-emerald-700";
+          if (divPts <= -15) {
+            gapLabel = `${Math.abs(divPts)}% lower later`;
+            gapColor = "text-amber-600";
+          } else if (divPts < -3) {
+            gapLabel = `${Math.abs(divPts)}% slight dip`;
+            gapColor = "text-slate-700";
+          }
 
           return (
             <Link
@@ -149,36 +166,24 @@ export default function HomePage() {
                 </h2>
                 <p className="text-xs text-slate-500">{product.brand}</p>
 
-                {hasEvidence ? (
-                  <div className="mt-4 grid grid-cols-2 gap-2 rounded-xl bg-slate-50 p-3 text-xs">
-                    <div>
-                      <p className="text-slate-500">Creator–Owner Gap</p>
-                      <p
-                        className={`mt-0.5 text-sm font-bold tabular-nums ${
-                          divPts < -10 ? "text-amber-600" : "text-emerald-700"
-                        }`}
-                      >
-                        {divPts > 0 ? `+${divPts}` : divPts} pts
-                      </p>
-                    </div>
-                    <div>
-                      <p className="text-slate-500">Sampled Sources</p>
-                      <p className="mt-0.5 text-sm font-bold tabular-nums text-slate-900">
-                        {info.independent_sources} independent
-                      </p>
-                    </div>
+                <div className="mt-4 grid grid-cols-2 gap-2 rounded-xl bg-slate-50 p-3 text-xs">
+                  <div>
+                    <p className="text-slate-500">After Months of Use</p>
+                    <p className={`mt-0.5 text-sm font-bold ${gapColor}`}>{gapLabel}</p>
                   </div>
-                ) : (
-                  <div className="mt-4 rounded-xl border border-dashed border-slate-200 bg-slate-50/60 p-3 text-xs text-slate-500">
-                    Cataloged · Awaiting permitted ingestion run
+                  <div>
+                    <p className="text-slate-500">Overall Score</p>
+                    <p className="mt-0.5 text-sm font-bold tabular-nums text-slate-900">
+                      {matchScore !== null && matchScore !== undefined ? `${matchScore}/100` : "—"}
+                    </p>
                   </div>
-                )}
+                </div>
               </div>
 
               <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-xs font-semibold text-slate-700">
                 <span className="inline-flex items-center gap-1">
                   <Sparkles className="h-3.5 w-3.5 text-slate-500" />
-                  {info?.suitability.verdict ?? "View Signal Report"}
+                  {info?.suitability.verdict ?? "See Review Story"} · {info?.independent_sources ?? 0} reviews
                 </span>
                 <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
               </div>

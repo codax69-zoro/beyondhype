@@ -1,11 +1,17 @@
-"""Report loading, comparison, and personalized recommendation service."""
+"""Report loading, comparison, ML prediction, and recommendation service."""
 
 from typing import Any
 
 from backend.app.db import database as db
 from backend.app.services.synthesizer import synthesize_product_summary
+from pipeline.ml.predictor import (
+    SupervisedAspectPredictor,
+    build_predictor_from_catalog,
+    evaluate_leave_one_product_out,
+    predict_new_product_profile,
+)
 from pipeline.models import ASPECTS
-from pipeline.runner import build_product_metrics
+from pipeline.runner import build_product_metrics, extract_catalog_observations
 from pipeline.stats.engine import PERSONA_PRESETS, compute_personalized_suitability
 
 
@@ -58,22 +64,57 @@ def get_combined_sources(product_id: str) -> list[dict[str, Any]]:
     return db.get_sources_for_product(product_id) + _first_party_as_sources(product_id)
 
 
+_PREDICTOR_CACHE: SupervisedAspectPredictor | None = None
+_CV_METRICS_CACHE: dict[str, Any] | None = None
+
+
+def invalidate_ml_caches() -> None:
+    """Reset in-memory ML predictor caches after new feedback or ingestion."""
+    global _PREDICTOR_CACHE, _CV_METRICS_CACHE
+    _PREDICTOR_CACHE = None
+    _CV_METRICS_CACHE = None
+
+
+def _get_catalog_observations() -> list[dict[str, Any]]:
+    products = db.list_products()
+    paired = [(p, get_combined_sources(p["id"])) for p in products]
+    return extract_catalog_observations(paired)
+
+
+def get_catalog_predictor() -> SupervisedAspectPredictor:
+    """Train (and cache) supervised aspect predictor across catalog observations."""
+    global _PREDICTOR_CACHE
+    if _PREDICTOR_CACHE is None:
+        _PREDICTOR_CACHE = build_predictor_from_catalog(_get_catalog_observations())
+    return _PREDICTOR_CACHE
+
+
+def get_ml_cv_metrics() -> dict[str, Any]:
+    """Return Leave-One-Product-Out CV evaluation metrics for the supervised model."""
+    global _CV_METRICS_CACHE
+    if _CV_METRICS_CACHE is None:
+        _CV_METRICS_CACHE = evaluate_leave_one_product_out(_get_catalog_observations())
+    return _CV_METRICS_CACHE
+
+
 def get_product_report(
     product_id: str,
     preset: str | None = None,
     overrides: dict[str, str] | None = None,
 ) -> dict[str, Any] | None:
-    """Compute metrics and grounded synthesis for a single product."""
+    """Compute metrics (with ML priors for sparse aspects) and grounded synthesis."""
     product = db.get_product(product_id)
     if not product:
         return None
 
     priorities = resolve_priorities(preset=preset, overrides=overrides)
     raw_sources = get_combined_sources(product_id)
+    predictor = get_catalog_predictor()
     metrics = build_product_metrics(
         product=product,
         raw_sources=raw_sources,
         user_priorities=priorities,
+        predictor=predictor,
     )
     synthesis = synthesize_product_summary(metrics)
     db.save_report_cache(product_id, metrics, synthesis)
@@ -105,8 +146,9 @@ def recommend_products(
     overrides: dict[str, str] | None = None,
     max_price_inr: int | None = None,
 ) -> list[dict[str, Any]]:
-    """Rank curated products by personalized suitability score."""
+    """Rank all curated products by personalized suitability score using ML priors."""
     priorities = resolve_priorities(preset=preset, overrides=overrides)
+    predictor = get_catalog_predictor()
     ranked: list[dict[str, Any]] = []
 
     for product in db.list_products():
@@ -117,6 +159,7 @@ def recommend_products(
             product=product,
             raw_sources=raw_sources,
             user_priorities=priorities,
+            predictor=predictor,
         )
         suitability = compute_personalized_suitability(metrics["aspects"], priorities)
         ranked.append(
@@ -138,9 +181,62 @@ def recommend_products(
     return ranked
 
 
+def predict_unseen_product(payload: dict[str, Any]) -> dict[str, Any]:
+    """Predict aspect scorecard and closest peer alternatives for a brand-new gadget."""
+    phrases: list[str] = []
+    if payload.get("has_anc"):
+        phrases.append("active noise cancellation")
+    if payload.get("has_ldac"):
+        phrases.append("ldac hi-res audio")
+    if payload.get("has_dual_driver"):
+        phrases.append("dual dynamic drivers")
+    if payload.get("has_long_battery"):
+        phrases.append("50 hour battery life")
+
+    synthetic_product = {
+        "id": "predicted-preview",
+        "name": payload["name"],
+        "brand": payload["brand"],
+        "category": payload["category"],
+        "price_inr": int(payload["price_inr"]),
+        "official_marketing_phrases": phrases,
+    }
+    predictor = get_catalog_predictor()
+    predicted_aspects = predict_new_product_profile(predictor, synthetic_product)
+    priorities = resolve_priorities(
+        preset=payload.get("preset"),
+        overrides=payload.get("priorities"),
+    )
+    suitability = compute_personalized_suitability(predicted_aspects, priorities)
+
+    # Find up to 3 closest curated alternatives in the same category and price band
+    peers = [
+        p
+        for p in db.list_products(category=payload["category"])
+    ]
+    peers.sort(key=lambda p: abs(p["price_inr"] - int(payload["price_inr"])))
+
+    sorted_aspects = sorted(
+        predicted_aspects.items(),
+        key=lambda item: item[1]["score"] or 0.0,
+        reverse=True,
+    )
+    return {
+        "product": synthetic_product,
+        "aspects": predicted_aspects,
+        "suitability": suitability,
+        "expected_strengths": [a[0] for a in sorted_aspects[:2]],
+        "watch_out_areas": [a[0] for a in sorted_aspects[-2:]],
+        "closest_existing_models": peers[:3],
+        "cv_metrics": get_ml_cv_metrics(),
+    }
+
+
 def save_ownership_feedback(payload: dict[str, Any]) -> dict[str, Any]:
     """Persist Day 0/30/90/180/365 user ownership submission in SQL."""
-    return db.insert_user_ownership_report(payload)
+    created = db.insert_user_ownership_report(payload)
+    invalidate_ml_caches()
+    return created
 
 
 def list_ownership_feedback(product_id: str | None = None) -> list[dict[str, Any]]:

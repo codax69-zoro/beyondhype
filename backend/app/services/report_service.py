@@ -66,13 +66,15 @@ def get_combined_sources(product_id: str) -> list[dict[str, Any]]:
 
 _PREDICTOR_CACHE: SupervisedAspectPredictor | None = None
 _CV_METRICS_CACHE: dict[str, Any] | None = None
+_BASE_METRICS_CACHE: dict[str, dict[str, Any]] = {}
 
 
 def invalidate_ml_caches() -> None:
-    """Reset in-memory ML predictor caches after new feedback or ingestion."""
+    """Reset in-memory ML predictor and base metrics caches after new feedback."""
     global _PREDICTOR_CACHE, _CV_METRICS_CACHE
     _PREDICTOR_CACHE = None
     _CV_METRICS_CACHE = None
+    _BASE_METRICS_CACHE.clear()
 
 
 def _get_catalog_observations() -> list[dict[str, Any]]:
@@ -97,6 +99,28 @@ def get_ml_cv_metrics() -> dict[str, Any]:
     return _CV_METRICS_CACHE
 
 
+def _get_base_product_metrics(product: dict[str, Any]) -> dict[str, Any]:
+    """Compute and cache base metrics (aspects, divergence, cohorts, talking points)."""
+    pid = product["id"]
+    if pid not in _BASE_METRICS_CACHE:
+        raw_sources = get_combined_sources(pid)
+        predictor = get_catalog_predictor()
+        _BASE_METRICS_CACHE[pid] = build_product_metrics(
+            product=product,
+            raw_sources=raw_sources,
+            user_priorities=PERSONA_PRESETS["balanced"],
+            predictor=predictor,
+        )
+    return _BASE_METRICS_CACHE[pid]
+
+
+def warm_caches() -> None:
+    """Pre-warm predictor and per-product base metrics on server startup."""
+    get_catalog_predictor()
+    for product in db.list_products():
+        _get_base_product_metrics(product)
+
+
 def get_product_report(
     product_id: str,
     preset: str | None = None,
@@ -108,14 +132,11 @@ def get_product_report(
         return None
 
     priorities = resolve_priorities(preset=preset, overrides=overrides)
-    raw_sources = get_combined_sources(product_id)
-    predictor = get_catalog_predictor()
-    metrics = build_product_metrics(
-        product=product,
-        raw_sources=raw_sources,
-        user_priorities=priorities,
-        predictor=predictor,
-    )
+    base_metrics = _get_base_product_metrics(product)
+    metrics = {
+        **base_metrics,
+        "suitability": compute_personalized_suitability(base_metrics["aspects"], priorities),
+    }
     synthesis = synthesize_product_summary(metrics)
     db.save_report_cache(product_id, metrics, synthesis)
     return {
@@ -147,21 +168,14 @@ def recommend_products(
     max_price_inr: int | None = None,
     category: str | None = None,
 ) -> list[dict[str, Any]]:
-    """Rank all curated products by personalized suitability score using ML priors."""
+    """Rank all curated products by personalized suitability score using cached base metrics."""
     priorities = resolve_priorities(preset=preset, overrides=overrides)
-    predictor = get_catalog_predictor()
     ranked: list[dict[str, Any]] = []
 
     for product in db.list_products(category=category):
         if max_price_inr is not None and product["price_inr"] > max_price_inr:
             continue
-        raw_sources = get_combined_sources(product["id"])
-        metrics = build_product_metrics(
-            product=product,
-            raw_sources=raw_sources,
-            user_priorities=priorities,
-            predictor=predictor,
-        )
+        metrics = _get_base_product_metrics(product)
         suitability = compute_personalized_suitability(metrics["aspects"], priorities)
         ranked.append(
             {

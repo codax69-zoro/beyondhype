@@ -1,5 +1,7 @@
 """FastAPI application entry point for BeyondHype."""
 
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -18,12 +20,21 @@ from backend.app.services.report_service import (
     predict_unseen_product,
     recommend_products,
     save_ownership_feedback,
+    warm_caches,
 )
+
+
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    warm_caches()
+    yield
+
 
 app = FastAPI(
     title="BeyondHype API",
-    description="Real Buyer Reviews & Predictive Audio Guide",
+    description="Real Buyer Reviews & Predictive Tech Guide",
     version="0.2.0",
+    lifespan=lifespan,
 )
 
 app.add_middleware(

@@ -37,6 +37,7 @@ export default function HomePage() {
   const [category, setCategory] = useState<"all" | Category>("all");
   const [brandFilter, setBrandFilter] = useState<string>("all");
   const [sortBy, setSortBy] = useState<"score" | "price_asc" | "price_desc" | "hype_gap">("score");
+  const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -61,6 +62,8 @@ export default function HomePage() {
             ? `${err.message}. Make sure the backend server is running.`
             : "Could not load products."
         );
+      } finally {
+        if (active) setLoading(false);
       }
     }
     load();
@@ -186,7 +189,9 @@ export default function HomePage() {
         </div>
 
         <p className="font-mono text-xs text-stone-grey">
-          Showing {filtered.length} of {products.length} researched devices
+          {loading
+            ? "Loading researched devices…"
+            : `Showing ${filtered.length} of ${products.length} researched devices`}
         </p>
       </section>
 
